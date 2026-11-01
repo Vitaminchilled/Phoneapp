@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_notifications"
+        android:title="Notifications"
+        android:icon="@android:drawable/ic_popup_reminder"/>
+    <item
+        android:id="@+id/nav_esp32"
+        android:title="My ESP32"
+        android:icon="@android:drawable/ic_menu_manage"/>
+    <item
+        android:id="@+id/nav_subscriptions"
+        android:title="Artists"
+        android:icon="@android:drawable/star_big_off"/>
+</menu>
