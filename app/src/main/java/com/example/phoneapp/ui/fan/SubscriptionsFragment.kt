@@ -10,6 +10,7 @@ import com.example.phoneapp.R
 import com.example.phoneapp.api.ApiClient
 import com.example.phoneapp.api.ArtistSummary
 import com.example.phoneapp.api.InviteCodeRequest
+import com.example.phoneapp.ui.UiAnimations
 import kotlinx.coroutines.launch
 
 class SubscriptionsFragment : Fragment() {
@@ -39,6 +40,7 @@ class SubscriptionsFragment : Fragment() {
 
         setupButtons()
         loadSubscriptions()
+        UiAnimations.enhanceScreen(view)
 
         return view
     }

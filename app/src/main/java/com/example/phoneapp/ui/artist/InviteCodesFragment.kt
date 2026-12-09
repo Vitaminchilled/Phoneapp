@@ -20,6 +20,7 @@ import com.example.phoneapp.R
 import com.example.phoneapp.api.ApiClient
 import com.example.phoneapp.api.CreateInviteCodeRequest
 import com.example.phoneapp.api.InviteCodeResponse
+import com.example.phoneapp.ui.UiAnimations
 import kotlinx.coroutines.launch
 
 class InviteCodesFragment : Fragment() {
@@ -56,8 +57,12 @@ class InviteCodesFragment : Fragment() {
             Toast.makeText(context, "Copied invite code: $code", Toast.LENGTH_SHORT).show()
         }
 
-        btnGenerate.setOnClickListener { generateInviteCode() }
+        btnGenerate.setOnClickListener { btn ->
+            UiAnimations.animatePulseTap(btn)
+            generateInviteCode()
+        }
         loadInviteCodes()
+        UiAnimations.enhanceScreen(view)
         return view
     }
 

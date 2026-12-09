@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="54dp"
+    android:viewportWidth="360"
+    android:viewportHeight="108">
+
+    <!-- Diagonal Electric Shimmer Beam -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#00E5FF"
+        android:pathData="M210,0 L282,0 L236,108 L164,108 Z" />
+
+    <!-- Flowing Cyan Wave across Bottom-Right -->
+    <path
+        android:fillAlpha="0.28"
+        android:fillColor="#00D4FF"
+        android:pathData="M110,108 C176,66 238,98 308,52 C332,36 348,38 360,44 L360,108 Z" />
+
+    <!-- Radiating Blink Radar Rings -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M318,34m-32,0a32,32 0,1 1,64 0a32,32 0,1 1,-64 0"
+        android:strokeAlpha="0.38"
+        android:strokeColor="#80EEFF"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M318,34m-58,0a58,58 0,1 1,116 0a58,58 0,1 1,-116 0"
+        android:strokeAlpha="0.22"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.4" />
+
+    <!-- Sparkle Accent -->
+    <path
+        android:fillAlpha="0.82"
+        android:fillColor="#FFFFFF"
+        android:pathData="M286,20 L288,25 L293,27 L288,29 L286,34 L284,29 L279,27 L284,25 Z" />
+    <path
+        android:fillAlpha="0.65"
+        android:fillColor="#80EEFF"
+        android:pathData="M242,76m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+</vector>

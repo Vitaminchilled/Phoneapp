@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tag_blink_button_animated" type="id" />
+    <item name="tag_blink_input_animated" type="id" />
+    <item name="tag_blink_row_animated" type="id" />
+    <item name="tag_blink_pulse_animator" type="id" />
+</resources>

@@ -16,6 +16,7 @@ import com.example.phoneapp.api.TokenManager
 import com.example.phoneapp.ble.BleForegroundService
 import com.example.phoneapp.ble.BleManager
 import com.example.phoneapp.sync.NotificationSyncScheduler
+import com.example.phoneapp.ui.UiAnimations
 import com.example.phoneapp.ui.login.LoginActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.launch
@@ -56,6 +57,8 @@ class FanDashboardActivity : AppCompatActivity() {
 
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
         val btnLogout = findViewById<Button>(R.id.btnLogout)
+        UiAnimations.attachButtonBounce(btnLogout)
+        findViewById<View?>(R.id.headerLayout)?.let { UiAnimations.enhanceScreen(it, animateEntrance = false) }
 
         btnLogout.setOnClickListener {
             NotificationSyncScheduler.cancel(this)
@@ -104,6 +107,7 @@ class FanDashboardActivity : AppCompatActivity() {
 
     private fun loadFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
+            .setCustomAnimations(R.anim.blink_fade_slide_in, R.anim.blink_fade_slide_out)
             .replace(R.id.fragmentContainer, fragment)
             .commit()
     }

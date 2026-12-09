@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.phoneapp.R
 import com.example.phoneapp.api.ApiClient
 import com.example.phoneapp.api.BroadcastRequest
+import com.example.phoneapp.ui.UiAnimations
 import kotlinx.coroutines.launch
 
 @SuppressLint("SetTextI18n")
@@ -47,6 +48,7 @@ class BroadcastFragment : Fragment() {
         tvStatus = view.findViewById(R.id.tvBroadcastStatus)
 
         btnSend.setOnClickListener { sendBroadcast() }
+        UiAnimations.enhanceScreen(view)
         return view
     }
 
@@ -58,6 +60,7 @@ class BroadcastFragment : Fragment() {
 
         if (title.isEmpty() || message.isEmpty()) {
             tvStatus.text = "Title and message are required"
+            UiAnimations.animateErrorShake(tvStatus)
             return
         }
 
@@ -83,6 +86,7 @@ class BroadcastFragment : Fragment() {
                 if (response.isSuccessful && response.body() != null) {
                     val body = response.body()!!
                     tvStatus.text = "Broadcast #${body.broadcastId} sent to ${body.recipientCount} fans ($ledMode)"
+                    UiAnimations.animatePulseTap(tvStatus)
                     etTitle.setText("")
                     etMessage.setText("")
                     etLinkUrl.setText("")

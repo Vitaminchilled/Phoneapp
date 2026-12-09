@@ -21,6 +21,7 @@ import com.example.phoneapp.api.ForgotPasswordRequest
 import com.example.phoneapp.api.LoginRequest
 import com.example.phoneapp.api.ResetPasswordRequest
 import com.example.phoneapp.api.TokenManager
+import com.example.phoneapp.ui.UiAnimations
 import com.example.phoneapp.ui.admin.AdminDashboardActivity
 import com.example.phoneapp.ui.artist.ArtistDashboardActivity
 import com.example.phoneapp.ui.fan.FanDashboardActivity
@@ -68,6 +69,7 @@ class LoginActivity : AppCompatActivity() {
 
         bindViews()
         setupButtons()
+        mainLayout?.let { UiAnimations.enhanceScreen(it) }
     }
 
     private fun bindViews() {
@@ -105,13 +107,16 @@ class LoginActivity : AppCompatActivity() {
             showForgotPasswordDialog()
         }
 
-        findViewById<Button?>(R.id.btnDemoFan)?.setOnClickListener {
+        findViewById<Button?>(R.id.btnDemoFan)?.setOnClickListener { btn ->
+            UiAnimations.animatePulseTap(btn)
             fillDemoCredentials("fan@mock.com")
         }
-        findViewById<Button?>(R.id.btnDemoArtist)?.setOnClickListener {
+        findViewById<Button?>(R.id.btnDemoArtist)?.setOnClickListener { btn ->
+            UiAnimations.animatePulseTap(btn)
             fillDemoCredentials("artist@mock.com")
         }
-        findViewById<Button?>(R.id.btnDemoAdmin)?.setOnClickListener {
+        findViewById<Button?>(R.id.btnDemoAdmin)?.setOnClickListener { btn ->
+            UiAnimations.animatePulseTap(btn)
             fillDemoCredentials("admin@mock.com")
         }
     }
@@ -120,6 +125,7 @@ class LoginActivity : AppCompatActivity() {
         etEmail.setText(email)
         etPassword.setText("password")
         tvError.visibility = View.GONE
+        UiAnimations.animatePulseTap(etEmail)
     }
 
     private fun login(email: String, password: String) {
@@ -303,5 +309,6 @@ class LoginActivity : AppCompatActivity() {
     private fun showError(message: String) {
         tvError.text = message
         tvError.visibility = View.VISIBLE
+        UiAnimations.animateErrorShake(tvError)
     }
 }

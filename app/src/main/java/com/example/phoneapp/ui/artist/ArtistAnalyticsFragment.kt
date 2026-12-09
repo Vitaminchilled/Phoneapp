@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.phoneapp.R
 import com.example.phoneapp.api.ApiClient
+import com.example.phoneapp.ui.UiAnimations
 import kotlinx.coroutines.launch
 
 @SuppressLint("SetTextI18n")
@@ -42,8 +43,12 @@ class ArtistAnalyticsFragment : Fragment() {
         adapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, fanItems)
         listView.adapter = adapter
 
-        btnRefresh.setOnClickListener { loadAnalytics() }
+        btnRefresh.setOnClickListener { btn ->
+            UiAnimations.animatePulseTap(btn)
+            loadAnalytics()
+        }
         loadAnalytics()
+        UiAnimations.enhanceScreen(view)
         return view
     }
 

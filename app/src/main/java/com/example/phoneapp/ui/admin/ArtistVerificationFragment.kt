@@ -17,6 +17,7 @@ import com.example.phoneapp.R
 import com.example.phoneapp.api.ApiClient
 import com.example.phoneapp.api.ArtistVerificationItem
 import com.example.phoneapp.api.VerifyArtistRequest
+import com.example.phoneapp.ui.UiAnimations
 import kotlinx.coroutines.launch
 
 @SuppressLint("SetTextI18n")
@@ -43,6 +44,7 @@ class ArtistVerificationFragment : Fragment() {
         listView.adapter = adapter
 
         loadQueue()
+        UiAnimations.enhanceScreen(view)
         return view
     }
 
@@ -110,13 +112,16 @@ class ArtistVerificationFragment : Fragment() {
             view.findViewById<TextView>(R.id.tvArtistDetails).text =
                 "${item.email}\nSubmitted: ${item.submittedAt}"
 
-            view.findViewById<Button>(R.id.btnApprove).setOnClickListener {
+            view.findViewById<Button>(R.id.btnApprove).setOnClickListener { btn ->
+                UiAnimations.animatePulseTap(btn)
                 updateArtistStatus(item, position, approved = true)
             }
-            view.findViewById<Button>(R.id.btnRevoke).setOnClickListener {
+            view.findViewById<Button>(R.id.btnRevoke).setOnClickListener { btn ->
+                UiAnimations.animatePulseTap(btn)
                 updateArtistStatus(item, position, approved = false)
             }
 
+            UiAnimations.attachInteractiveRow(view)
             return view
         }
     }

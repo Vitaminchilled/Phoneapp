@@ -17,6 +17,7 @@ import com.example.phoneapp.R
 import com.example.phoneapp.api.ApiClient
 import com.example.phoneapp.api.ModerationActionRequest
 import com.example.phoneapp.api.ModerationItem
+import com.example.phoneapp.ui.UiAnimations
 import kotlinx.coroutines.launch
 
 @SuppressLint("SetTextI18n")
@@ -43,6 +44,7 @@ class ModerationFragment : Fragment() {
         listView.adapter = adapter
 
         loadModerationQueue()
+        UiAnimations.enhanceScreen(view)
         return view
     }
 
@@ -104,13 +106,16 @@ class ModerationFragment : Fragment() {
             view.findViewById<TextView>(R.id.tvModerationDetails).text =
                 "Reason: ${item.reason}\nReported: ${item.reportedAt}"
 
-            view.findViewById<Button>(R.id.btnDismiss).setOnClickListener {
+            view.findViewById<Button>(R.id.btnDismiss).setOnClickListener { btn ->
+                UiAnimations.animatePulseTap(btn)
                 submitAction(item, position, "DISMISS")
             }
-            view.findViewById<Button>(R.id.btnRemove).setOnClickListener {
+            view.findViewById<Button>(R.id.btnRemove).setOnClickListener { btn ->
+                UiAnimations.animatePulseTap(btn)
                 submitAction(item, position, "REMOVE")
             }
 
+            UiAnimations.attachInteractiveRow(view)
             return view
         }
     }

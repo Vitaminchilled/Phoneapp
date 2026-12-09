@@ -14,8 +14,9 @@
 
         <!-- Deep Vibrant Blue Wave Background Artwork -->
         <ImageView
+            android:id="@+id/ivAuthWave"
             android:layout_width="match_parent"
-            android:layout_height="270dp"
+            android:layout_height="300dp"
             android:contentDescription="@string/cd_background_art"
             android:scaleType="fitXY"
             android:src="@drawable/bg_auth_wave" />
@@ -31,8 +32,9 @@
             android:paddingBottom="32dp">
 
             <ImageView
-                android:layout_width="70dp"
-                android:layout_height="70dp"
+                android:id="@+id/ivAppLogo"
+                android:layout_width="74dp"
+                android:layout_height="74dp"
                 android:contentDescription="@string/cd_app_logo"
                 android:src="@drawable/ic_app_logo" />
 

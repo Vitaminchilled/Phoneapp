@@ -26,6 +26,7 @@ import com.example.phoneapp.api.Esp32UpdateRequest
 import com.example.phoneapp.api.TokenManager
 import com.example.phoneapp.ble.BleForegroundService
 import com.example.phoneapp.ble.BleManager
+import com.example.phoneapp.ui.UiAnimations
 import kotlinx.coroutines.launch
 
 @SuppressLint("MissingPermission", "SetTextI18n")
@@ -92,6 +93,7 @@ class Esp32Fragment : Fragment() {
         setupBleCallbacks()
         setupButtons()
         loadSavedEsp32()
+        UiAnimations.enhanceScreen(view)
 
         return view
     }

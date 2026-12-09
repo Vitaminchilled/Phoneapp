@@ -11,6 +11,7 @@ import com.example.phoneapp.R
 import com.example.phoneapp.api.ApiClient
 import com.example.phoneapp.ble.BleManager
 import com.example.phoneapp.model.Notification
+import com.example.phoneapp.ui.UiAnimations
 import kotlinx.coroutines.launch
 
 class NotificationsFragment : Fragment() {
@@ -34,6 +35,7 @@ class NotificationsFragment : Fragment() {
         listView.adapter = adapter
 
         loadNotifications()
+        UiAnimations.enhanceScreen(view)
         return view
     }
 
@@ -130,12 +132,14 @@ class NotificationsFragment : Fragment() {
             }
 
             // Mark as read when tapped
-            view.setOnClickListener {
+            view.setOnClickListener { clicked ->
+                UiAnimations.animatePulseTap(clicked)
                 markAsRead(notification, pos)
             }
 
             // Style unread vs read
             view.alpha = if (notification.readStatus) 0.6f else 1.0f
+            UiAnimations.attachInteractiveRow(view)
 
             return view
         }

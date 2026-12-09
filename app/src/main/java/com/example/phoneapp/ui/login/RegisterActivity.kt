@@ -16,6 +16,7 @@ import com.example.phoneapp.R
 import com.example.phoneapp.api.ApiClient
 import com.example.phoneapp.api.RegisterRequest
 import com.example.phoneapp.api.TokenManager
+import com.example.phoneapp.ui.UiAnimations
 import com.example.phoneapp.ui.admin.AdminDashboardActivity
 import com.example.phoneapp.ui.artist.ArtistDashboardActivity
 import com.example.phoneapp.ui.fan.FanDashboardActivity
@@ -59,6 +60,7 @@ class RegisterActivity : AppCompatActivity() {
         TokenManager.init(this)
         bindViews()
         setupButtons()
+        mainLayout?.let { UiAnimations.enhanceScreen(it) }
     }
 
     private fun bindViews() {
@@ -153,5 +155,6 @@ class RegisterActivity : AppCompatActivity() {
     private fun showError(message: String) {
         tvError.text = message
         tvError.visibility = View.VISIBLE
+        UiAnimations.animateErrorShake(tvError)
     }
 }

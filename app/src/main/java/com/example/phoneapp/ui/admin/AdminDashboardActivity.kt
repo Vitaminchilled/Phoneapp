@@ -10,6 +10,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.phoneapp.R
 import com.example.phoneapp.api.TokenManager
+import com.example.phoneapp.ui.UiAnimations
 import com.example.phoneapp.ui.login.LoginActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
@@ -40,7 +41,10 @@ class AdminDashboardActivity : AppCompatActivity() {
 
         TokenManager.init(this)
 
-        findViewById<Button>(R.id.btnLogout).setOnClickListener {
+        val btnLogout = findViewById<Button>(R.id.btnLogout)
+        UiAnimations.attachButtonBounce(btnLogout)
+        findViewById<View?>(R.id.headerLayout)?.let { UiAnimations.enhanceScreen(it, animateEntrance = false) }
+        btnLogout.setOnClickListener {
             TokenManager.clear()
             val intent = Intent(this, LoginActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -64,6 +68,7 @@ class AdminDashboardActivity : AppCompatActivity() {
 
     private fun loadFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
+            .setCustomAnimations(R.anim.blink_fade_slide_in, R.anim.blink_fade_slide_out)
             .replace(R.id.fragmentContainer, fragment)
             .commit()
     }
