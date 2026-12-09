@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_admin_verify"
+        android:title="@string/nav_verify"
+        android:icon="@drawable/ic_nav_verify"/>
+    <item
+        android:id="@+id/nav_admin_moderation"
+        android:title="@string/nav_moderation"
+        android:icon="@drawable/ic_nav_moderation"/>
+    <item
+        android:id="@+id/nav_admin_telemetry"
+        android:title="@string/nav_telemetry"
+        android:icon="@drawable/ic_nav_telemetry"/>
+</menu>

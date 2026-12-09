@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="112dp"
+    android:height="200dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+
+    <!-- Soft Cool-Blue Atmospheric Canvas -->
+    <path android:pathData="M0,0h360v640h-360z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="360"
+                android:endY="640"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#E5EFFF" android:offset="0.0" />
+                <item android:color="#F2F7FF" android:offset="0.5" />
+                <item android:color="#DCEAFF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle Deep Blue Ambient Glow Top-Right -->
+    <path
+        android:fillAlpha="0.11"
+        android:fillColor="#0B5FFF"
+        android:pathData="M342,68m-118,0a118,118 0,1 1,236 0a118,118 0,1 1,-236 0" />
+
+    <!-- Subtle Cyan Ambient Glow Bottom-Left -->
+    <path
+        android:fillAlpha="0.12"
+        android:fillColor="#00C4FF"
+        android:pathData="M24,548m-130,0a130,130 0,1 1,260 0a130,130 0,1 1,-260 0" />
+
+    <!-- Delicate Blink Beacon Watermark Rings Bottom-Right -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M300,520m-56,0a56,56 0,1 1,112 0a56,56 0,1 1,-112 0"
+        android:strokeAlpha="0.12"
+        android:strokeColor="#0B5FFF"
+        android:strokeWidth="2" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M300,520m-92,0a92,92 0,1 1,184 0a92,92 0,1 1,-184 0"
+        android:strokeAlpha="0.08"
+        android:strokeColor="#0B5FFF"
+        android:strokeWidth="2" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M254,520 C268,498 282,492 300,492 C318,492 332,498 346,520 C332,542 318,548 300,548 C282,548 268,542 254,520 Z"
+        android:strokeAlpha="0.10"
+        android:strokeColor="#0A34B5"
+        android:strokeWidth="3" />
+    <path
+        android:fillAlpha="0.10"
+        android:fillColor="#00B8FF"
+        android:pathData="M300,520m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" />
+</vector>

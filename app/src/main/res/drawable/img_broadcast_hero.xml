@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="84dp"
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="#00E5FF"
+        android:pathData="M42,42m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
+
+    <!-- Broadcast Megaphone Cone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,38 L34,38 L52,24 L52,60 L34,46 L20,46 C17.8,46 16,44.2 16,42 C16,39.8 17.8,38 20,38 Z" />
+
+    <!-- Handle -->
+    <path
+        android:fillColor="#80D8FF"
+        android:pathData="M24,46 L31,46 L34,58 C34.4,59.6 33.2,61 31.6,61 L28.4,61 C27.2,61 26.2,60.1 26,59 Z" />
+
+    <!-- Glowing Electric Cyan Signal Waves -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M58,34 C62,38 62,46 58,50"
+        android:strokeColor="#00E5FF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M64,28 C71,35 71,49 64,56"
+        android:strokeAlpha="0.75"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M58,22 L59.4,25.6 L63,27 L59.4,28.4 L58,32 L56.6,28.4 L53,27 L56.6,25.6 Z" />
+</vector>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="180dp"
+    android:height="150dp"
+    android:viewportWidth="360"
+    android:viewportHeight="300">
+
+    <!-- Deep Midnight to Electric Cobalt Curved Backdrop -->
+    <path android:pathData="M0,0 L360,0 L360,248 C295,288 220,236 155,264 C90,292 38,272 0,256 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="340"
+                android:endY="280"
+                android:startX="10"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#031036" android:offset="0.0" />
+                <item android:color="#0934B2" android:offset="0.55" />
+                <item android:color="#0E63FF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Secondary Translucent Electric Wave Layer -->
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="#00D4FF"
+        android:pathData="M0,192 C78,154 150,238 238,204 C290,184 330,192 360,206 L360,248 C295,288 220,236 155,264 C90,292 38,272 0,256 Z" />
+
+    <!-- Large Glowing Cyan Radial Orbs -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#00E5FF"
+        android:pathData="M312,48m-76,0a76,76 0,1 1,152 0a76,76 0,1 1,-152 0" />
+    <path
+        android:fillAlpha="0.14"
+        android:fillColor="#3D8BFF"
+        android:pathData="M42,168m-66,0a66,66 0,1 1,132 0a66,66 0,1 1,-132 0" />
+
+    <!-- Subtle Concentric Blink Signal Rings behind Logo -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M180,96m-66,0a66,66 0,1 1,132 0a66,66 0,1 1,-132 0"
+        android:strokeAlpha="0.18"
+        android:strokeColor="#80E8FF"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M180,96m-96,0a96,96 0,1 1,192 0a96,96 0,1 1,-192 0"
+        android:strokeAlpha="0.11"
+        android:strokeColor="#80E8FF"
+        android:strokeWidth="1.4" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M180,96m-130,0a130,130 0,1 1,260 0a130,130 0,1 1,-260 0"
+        android:strokeAlpha="0.07"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.2" />
+
+    <!-- Subtle Sparkle Stars -->
+    <path
+        android:fillAlpha="0.7"
+        android:fillColor="#80E8FF"
+        android:pathData="M56,52 L58,58 L64,60 L58,62 L56,68 L54,62 L48,60 L54,58 Z" />
+    <path
+        android:fillAlpha="0.65"
+        android:fillColor="#FFFFFF"
+        android:pathData="M306,126 L307.6,130.4 L312,132 L307.6,133.6 L306,138 L304.4,133.6 L300,132 L304.4,130.4 Z" />
+    <path
+        android:fillAlpha="0.55"
+        android:fillColor="#00E5FF"
+        android:pathData="M94,186m-3.2,0a3.2,3.2 0,1 1,6.4 0a3.2,3.2 0,1 1,-6.4 0" />
+    <path
+        android:fillAlpha="0.55"
+        android:fillColor="#FFFFFF"
+        android:pathData="M274,40m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" />
+</vector>

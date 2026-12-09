@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_artist_broadcast"
+        android:title="@string/nav_broadcast"
+        android:icon="@drawable/ic_nav_broadcast"/>
+    <item
+        android:id="@+id/nav_artist_invites"
+        android:title="@string/nav_invites"
+        android:icon="@drawable/ic_nav_invites"/>
+    <item
+        android:id="@+id/nav_artist_analytics"
+        android:title="@string/nav_analytics"
+        android:icon="@drawable/ic_nav_analytics"/>
+</menu>

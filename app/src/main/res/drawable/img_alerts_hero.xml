@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="84dp"
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+
+    <!-- Luminous Backdrop Halo -->
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="#00E5FF"
+        android:pathData="M42,42m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
+
+    <!-- Bell Body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,19 C32.6,19 26,26.2 26,36 L26,49 L20,55 L20,58 L64,58 L64,55 L58,49 L58,36 C58,26.2 51.4,19 42,19 Z" />
+
+    <!-- Bell Clapper -->
+    <path
+        android:fillColor="#80D8FF"
+        android:pathData="M36,60 C36,63.3 38.7,66 42,66 C45.3,66 48,63.3 48,60 Z" />
+
+    <!-- Blink Spark Alert Dot -->
+    <path
+        android:fillAlpha="0.35"
+        android:fillColor="#00E5FF"
+        android:pathData="M58,24m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M58,24m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M58,19 L59.2,22.8 L63,24 L59.2,25.2 L58,29 L56.8,25.2 L53,24 L56.8,22.8 Z" />
+</vector>

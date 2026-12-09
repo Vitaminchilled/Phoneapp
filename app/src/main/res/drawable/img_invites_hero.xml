@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="84dp"
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="#00E5FF"
+        android:pathData="M42,42m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
+
+    <!-- VIP Invite Pass Ticket -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,28 L66,28 C68.2,28 70,29.8 70,32 L70,37 C67.2,37 65,39.2 65,42 C65,44.8 67.2,47 70,47 L70,52 C70,54.2 68.2,56 66,56 L18,56 C15.8,56 14,54.2 14,52 L14,47 C16.8,47 19,44.8 19,42 C19,39.2 16.8,37 14,37 L14,32 C14,29.8 15.8,28 18,28 Z" />
+
+    <!-- Inner Electric Blue Accent Band -->
+    <path
+        android:fillColor="#0B5FFF"
+        android:pathData="M24,35h22v4h-22zM24,43h16v3.5h-16z" />
+
+    <!-- Cyan Blink Spark Seal -->
+    <path
+        android:fillColor="#00D4FF"
+        android:pathData="M56,42m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M56,37 L57.2,40.8 L61,42 L57.2,43.2 L56,47 L54.8,43.2 L51,42 L54.8,40.8 Z" />
+</vector>

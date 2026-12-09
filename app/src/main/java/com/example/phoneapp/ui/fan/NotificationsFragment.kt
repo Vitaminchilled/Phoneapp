@@ -1,14 +1,15 @@
 package com.example.phoneapp.ui.fan
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.*
 import android.widget.*
+import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.phoneapp.R
 import com.example.phoneapp.api.ApiClient
+import com.example.phoneapp.ble.BleManager
 import com.example.phoneapp.model.Notification
 import kotlinx.coroutines.launch
 
@@ -47,13 +48,13 @@ class NotificationsFragment : Fragment() {
                     adapter.notifyDataSetChanged()
                     tvEmpty.visibility = if (notifications.isEmpty()) View.VISIBLE else View.GONE
 
-                    // If any unread → start ESP32 blinking
+                    // If any unread → start ESP32 blinking (queued if temporarily disconnected)
                     val hasUnread = notifications.any { !it.readStatus }
                     val dashboard = activity as? FanDashboardActivity
                     if (hasUnread) {
-                        dashboard?.bleManager?.writeBit(0x01)
+                        dashboard?.bleManager?.queueWrite(BleManager.COMMAND_BLINK)
                     } else {
-                        dashboard?.bleManager?.writeBit(0x00)
+                        dashboard?.bleManager?.queueWrite(BleManager.COMMAND_OFF)
                     }
                 }
             } catch (e: Exception) {
@@ -71,14 +72,19 @@ class NotificationsFragment : Fragment() {
             try {
                 val response = ApiClient.instance.markAsRead(notification.notificationId)
                 if (response.isSuccessful) {
-                    notifications[position].readStatus = true
+                    val currentIndex = notifications.indexOfFirst {
+                        it.notificationId == notification.notificationId
+                    }.takeIf { it >= 0 } ?: position
+                    if (currentIndex in notifications.indices) {
+                        notifications[currentIndex].readStatus = true
+                    }
                     adapter.notifyDataSetChanged()
 
                     // Check if all notifications are now read
                     val stillUnread = notifications.any { !it.readStatus }
                     val dashboard = activity as? FanDashboardActivity
                     if (!stillUnread) {
-                        dashboard?.bleManager?.writeBit(0x00) // stop blinking
+                        dashboard?.bleManager?.queueWrite(BleManager.COMMAND_OFF) // stop blinking
                     }
                 }
             } catch (e: Exception) {
@@ -116,7 +122,7 @@ class NotificationsFragment : Fragment() {
                 btnLink.visibility = View.VISIBLE
                 btnLink.text = notification.linkLabel ?: "Open Link"
                 btnLink.setOnClickListener {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(notification.linkUrl))
+                    val intent = Intent(Intent.ACTION_VIEW, notification.linkUrl.toUri())
                     startActivity(intent)
                 }
             } else {

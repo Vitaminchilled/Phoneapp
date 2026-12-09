@@ -2,14 +2,14 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_notifications"
-        android:title="Notifications"
-        android:icon="@android:drawable/ic_popup_reminder"/>
+        android:title="@string/nav_notifications"
+        android:icon="@drawable/ic_nav_alerts"/>
     <item
         android:id="@+id/nav_esp32"
-        android:title="My ESP32"
-        android:icon="@android:drawable/ic_menu_manage"/>
+        android:title="@string/nav_esp32"
+        android:icon="@drawable/ic_nav_esp32"/>
     <item
         android:id="@+id/nav_subscriptions"
-        android:title="Artists"
-        android:icon="@android:drawable/star_big_off"/>
+        android:title="@string/nav_artists"
+        android:icon="@drawable/ic_nav_artists"/>
 </menu>

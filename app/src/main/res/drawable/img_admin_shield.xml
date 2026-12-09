@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="84dp"
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="#00E5FF"
+        android:pathData="M42,42m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
+
+    <!-- Deep Sapphire Shield with Glowing Cyan Rim -->
+    <path
+        android:fillColor="#071E5C"
+        android:pathData="M42,14 L64,23 L64,42 C64,55.5 54.5,66.2 42,70 C29.5,66.2 20,55.5 20,42 L20,23 Z"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="2.8" />
+
+    <!-- Verified Checkmark -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M32,42 L39,49 L53,34"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.2" />
+</vector>

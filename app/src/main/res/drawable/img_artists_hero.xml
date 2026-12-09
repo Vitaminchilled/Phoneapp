@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="84dp"
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="#00E5FF"
+        android:pathData="M42,42m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
+
+    <!-- Vinyl / Stage Disc -->
+    <path
+        android:fillColor="#071B52"
+        android:pathData="M42,42m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0"
+        android:strokeColor="#80D8FF"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M42,42m-16,0a16,16 0,1 1,32 0a16,16 0,1 1,-32 0"
+        android:strokeAlpha="0.5"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="1.6" />
+
+    <!-- Center Glowing Star Emblem -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M42,29 L45.6,37.2 L54.5,38.1 L47.8,44 L49.8,52.8 L42,48.2 L34.2,52.8 L36.2,44 L29.5,38.1 L38.4,37.2 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,36 L43.4,40.6 L48,42 L43.4,43.4 L42,48 L40.6,43.4 L36,42 L40.6,40.6 Z" />
+</vector>

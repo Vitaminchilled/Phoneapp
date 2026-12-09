@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="180dp"
+    android:height="40dp"
+    android:viewportWidth="360"
+    android:viewportHeight="80">
+
+    <!-- Deep Sapphire to Electric Blue Header Gradient -->
+    <path android:pathData="M0,0h360v80h-360z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="360"
+                android:endY="75"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#04123D" android:offset="0.0" />
+                <item android:color="#0A36B8" android:offset="0.58" />
+                <item android:color="#0E6BFF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Flowing Cyan Highlight Wave -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#00E5FF"
+        android:pathData="M140,80 C196,42 246,72 310,34 C332,20 348,18 360,22 L360,80 Z" />
+
+    <!-- Subtle Blink Signal Rings Right Side -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M326,18m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0"
+        android:strokeAlpha="0.18"
+        android:strokeColor="#80E8FF"
+        android:strokeWidth="1.5" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M326,18m-56,0a56,56 0,1 1,112 0a56,56 0,1 1,-112 0"
+        android:strokeAlpha="0.10"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.2" />
+</vector>

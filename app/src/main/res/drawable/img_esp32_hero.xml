@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="84dp"
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+
+    <!-- Luminous Glass Circle Backdrop -->
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="#00E5FF"
+        android:pathData="M42,42m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M42,42m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0"
+        android:strokeAlpha="0.35"
+        android:strokeColor="#80E8FF"
+        android:strokeWidth="1.5" />
+
+    <!-- Deep Navy PCB Board -->
+    <path
+        android:fillColor="#071B52"
+        android:pathData="M24,20 L60,20 C62.2,20 64,21.8 64,24 L64,62 C64,64.2 62.2,66 60,66 L24,66 C21.8,66 20,64.2 20,62 L20,24 C20,21.8 21.8,20 24,20 Z"
+        android:strokeColor="#64B5F6"
+        android:strokeWidth="1.5" />
+
+    <!-- Gold Side GPIO Pins -->
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M15,28h5v3h-5zM15,36h5v3h-5zM15,44h5v3h-5zM15,52h5v3h-5zM64,28h5v3h-5zM64,36h5v3h-5zM64,44h5v3h-5zM64,52h5v3h-5z" />
+
+    <!-- ESP32 Metal RF Shield -->
+    <path
+        android:fillColor="#1A42B8"
+        android:pathData="M28,28h28v16h-28z"
+        android:strokeColor="#80D8FF"
+        android:strokeWidth="1.2" />
+
+    <!-- Blinking Electric Cyan LED Beacon -->
+    <path
+        android:fillAlpha="0.38"
+        android:fillColor="#00E5FF"
+        android:pathData="M42,54m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M42,54m-4.8,0a4.8,4.8 0,1 1,9.6 0a4.8,4.8 0,1 1,-9.6 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,49.5 L43,53 L46.5,54 L43,55 L42,58.5 L41,55 L37.5,54 L41,53 Z" />
+
+    <!-- BLE Signal Arcs on top -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M34,15 C38,11 46,11 50,15"
+        android:strokeColor="#00E5FF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M29,11 C36,5.5 48,5.5 55,11"
+        android:strokeAlpha="0.65"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+</vector>
