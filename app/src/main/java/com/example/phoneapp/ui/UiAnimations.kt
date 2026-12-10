@@ -14,6 +14,7 @@ import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 import android.widget.Button
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.ImageView
 import com.example.phoneapp.R
 
@@ -60,10 +61,10 @@ object UiAnimations {
         when (root) {
             is Button -> attachButtonBounce(root)
             is EditText -> attachInputFocusLift(root)
-        }
-        if (root is ViewGroup) {
-            for (i in 0 until root.childCount) {
-                attachInteractiveControls(root.getChildAt(i))
+            is ViewGroup -> {
+                for (i in 0 until root.childCount) {
+                    attachInteractiveControls(root.getChildAt(i))
+                }
             }
         }
     }
@@ -73,6 +74,9 @@ object UiAnimations {
      */
     @SuppressLint("ClickableViewAccessibility")
     fun attachInteractiveRow(rowView: View) {
+        rowView.animate().cancel()
+        rowView.scaleX = 1f
+        rowView.scaleY = 1f
         attachInteractiveControls(rowView)
         if (rowView.getTag(R.id.tag_blink_row_animated) == true) return
         rowView.setTag(R.id.tag_blink_row_animated, true)
@@ -239,15 +243,17 @@ object UiAnimations {
             start()
         }
         view.setTag(R.id.tag_blink_pulse_animator, set)
-        view.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
-            override fun onViewAttachedToWindow(v: View) {
-                if (!set.isStarted) set.start()
-            }
+        view.addOnAttachStateChangeListener(
+            object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(v: View) {
+                    if (!set.isStarted) set.start()
+                }
 
-            override fun onViewDetachedFromWindow(v: View) {
-                set.cancel()
-            }
-        })
+                override fun onViewDetachedFromWindow(v: View) {
+                    set.cancel()
+                }
+            },
+        )
     }
 
     private fun startAmbientWaveDrift(wave: View) {
@@ -268,19 +274,21 @@ object UiAnimations {
             start()
         }
         wave.setTag(R.id.tag_blink_pulse_animator, set)
-        wave.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
-            override fun onViewAttachedToWindow(v: View) {
-                if (!set.isStarted) set.start()
-            }
+        wave.addOnAttachStateChangeListener(
+            object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(v: View) {
+                    if (!set.isStarted) set.start()
+                }
 
-            override fun onViewDetachedFromWindow(v: View) {
-                set.cancel()
-            }
-        })
+                override fun onViewDetachedFromWindow(v: View) {
+                    set.cancel()
+                }
+            },
+        )
     }
 
     private fun pulseHeroIllustrations(root: View) {
-        if (root is ImageView && root.id != R.id.ivAppLogo && root.id != R.id.ivAuthWave) {
+        if ((root is ImageView) && (root.id != R.id.ivAppLogo) && (root.id != R.id.ivAuthWave)) {
             val lp = root.layoutParams
             val minHeroPx = dp(root, 48f).toInt()
             if (lp != null && lp.width >= minHeroPx && lp.height >= minHeroPx) {
@@ -299,8 +307,8 @@ object UiAnimations {
         if (root.childCount == 1) {
             val onlyChild = root.getChildAt(0)
             if (onlyChild is ViewGroup) {
-                // Handle ScrollView -> FrameLayout -> LinearLayout (Login/Register)
-                if (onlyChild.childCount == 2 && onlyChild.getChildAt(1) is ViewGroup) {
+                // Handle ScrollView -> FrameLayout (ivAuthWave + content LinearLayout) in Login/Register
+                if (onlyChild is FrameLayout && onlyChild.childCount == 2 && onlyChild.getChildAt(1) is ViewGroup) {
                     return onlyChild.getChildAt(1) as ViewGroup
                 }
                 return onlyChild
