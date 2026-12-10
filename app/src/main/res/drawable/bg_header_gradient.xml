@@ -6,7 +6,7 @@
     android:viewportWidth="360"
     android:viewportHeight="84">
 
-    <!-- Deep Sapphire to Electric Blue Header Gradient -->
+    <!-- Deep Midnight to Vibrant Electric Blue Header -->
     <path android:pathData="M0,0h360v84h-360z">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -15,44 +15,44 @@
                 android:startX="0"
                 android:startY="0"
                 android:type="linear">
-                <item android:color="#031036" android:offset="0.0" />
-                <item android:color="#0934B5" android:offset="0.54" />
-                <item android:color="#0E6EFF" android:offset="1.0" />
+                <item android:color="#020C33" android:offset="0.0" />
+                <item android:color="#0836CC" android:offset="0.52" />
+                <item android:color="#0099FF" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Diagonal Electric Beam -->
+    <!-- Vivid Diagonal Electric Beam -->
     <path
-        android:fillAlpha="0.18"
-        android:fillColor="#00E5FF"
-        android:pathData="M184,0 L254,0 L212,84 L142,84 Z" />
+        android:fillAlpha="0.26"
+        android:fillColor="#00F5FF"
+        android:pathData="M180,0 L256,0 L212,84 L136,84 Z" />
 
-    <!-- Prominent Flowing Cyan Highlight Wave -->
+    <!-- High-Impact Flowing Neon Cyan Highlight Wave -->
     <path
-        android:fillAlpha="0.34"
-        android:fillColor="#00E5FF"
-        android:pathData="M112,84 C174,38 238,76 306,28 C330,12 348,14 360,20 L360,84 Z" />
+        android:fillAlpha="0.46"
+        android:fillColor="#00F0FF"
+        android:pathData="M108,84 C172,34 238,76 306,24 C330,10 348,12 360,18 L360,84 Z" />
 
-    <!-- Prominent Blink Signal Rings Right Side -->
+    <!-- Crisp Blink Signal Rings Right Side -->
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M322,22m-32,0a32,32 0,1 1,64 0a32,32 0,1 1,-64 0"
-        android:strokeAlpha="0.42"
-        android:strokeColor="#80EEFF"
-        android:strokeWidth="2.0" />
+        android:strokeAlpha="0.62"
+        android:strokeColor="#99FAFF"
+        android:strokeWidth="2.2" />
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M322,22m-56,0a56,56 0,1 1,112 0a56,56 0,1 1,-112 0"
-        android:strokeAlpha="0.26"
+        android:strokeAlpha="0.38"
         android:strokeColor="#FFFFFF"
         android:strokeWidth="1.6" />
 
-    <!-- Subtle Bottom Cyan Glow Line -->
+    <!-- Bright Bottom Cyan Neon Rim -->
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M0,82.5 L360,82.5"
-        android:strokeAlpha="0.55"
-        android:strokeColor="#4DE8FF"
-        android:strokeWidth="2" />
+        android:strokeAlpha="0.85"
+        android:strokeColor="#66F4FF"
+        android:strokeWidth="2.4" />
 </vector>

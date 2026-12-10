@@ -6,87 +6,87 @@
     android:viewportWidth="360"
     android:viewportHeight="340">
 
-    <!-- Deep Midnight to Vibrant Electric Cobalt Curved Backdrop -->
-    <path android:pathData="M0,0 L360,0 L360,282 C292,332 216,268 150,304 C84,338 36,310 0,292 Z">
+    <!-- Ultra-Vibrant Deep Midnight Indigo to Electric Royal Blue & Cyan Backdrop -->
+    <path android:pathData="M0,0 L360,0 L360,284 C292,334 216,266 150,304 C84,340 36,310 0,292 Z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:endX="350"
+                android:endX="355"
                 android:endY="320"
-                android:startX="10"
+                android:startX="8"
                 android:startY="0"
                 android:type="linear">
-                <item android:color="#020C2B" android:offset="0.0" />
-                <item android:color="#072EA8" android:offset="0.52" />
-                <item android:color="#0E6BFF" android:offset="1.0" />
+                <item android:color="#020A2E" android:offset="0.0" />
+                <item android:color="#0A35D6" android:offset="0.48" />
+                <item android:color="#0099FF" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Diagonal Electric Light Beam -->
-    <path
-        android:fillAlpha="0.18"
-        android:fillColor="#00E5FF"
-        android:pathData="M196,0 L318,0 L210,308 L104,316 Z" />
-
-    <!-- Secondary Prominent Translucent Electric Wave Layer -->
-    <path
-        android:fillAlpha="0.34"
-        android:fillColor="#00D4FF"
-        android:pathData="M0,214 C82,166 154,264 242,222 C292,198 332,206 360,224 L360,282 C292,332 216,268 150,304 C84,338 36,310 0,292 Z" />
-
-    <!-- Crisp Lower Highlight Crest Line -->
-    <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M0,292 C36,310 84,338 150,304 C216,268 292,332 360,282"
-        android:strokeAlpha="0.72"
-        android:strokeColor="#66ECFF"
-        android:strokeWidth="2.6" />
-
-    <!-- Prominent Glowing Cyan & Cobalt Radial Orbs -->
-    <path
-        android:fillAlpha="0.32"
-        android:fillColor="#00E5FF"
-        android:pathData="M312,56m-84,0a84,84 0,1 1,168 0a84,84 0,1 1,-168 0" />
+    <!-- Vibrant Diagonal Electric Cyan Light Beam -->
     <path
         android:fillAlpha="0.28"
-        android:fillColor="#3D8BFF"
-        android:pathData="M38,186m-76,0a76,76 0,1 1,152 0a76,76 0,1 1,-152 0" />
+        android:fillColor="#00F5FF"
+        android:pathData="M192,0 L322,0 L212,310 L96,318 Z" />
 
-    <!-- Bold Concentric Blink Signal Rings behind Logo -->
+    <!-- High-Impact Neon Cyan Secondary Wave Layer -->
+    <path
+        android:fillAlpha="0.48"
+        android:fillColor="#00EEFF"
+        android:pathData="M0,210 C82,160 154,264 242,220 C292,194 332,204 360,222 L360,284 C292,334 216,266 150,304 C84,340 36,310 0,292 Z" />
+
+    <!-- Bright Neon Cyan Crest Line -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M0,292 C36,310 84,340 150,304 C216,266 292,334 360,284"
+        android:strokeAlpha="0.92"
+        android:strokeColor="#8CFFFF"
+        android:strokeWidth="3.2" />
+
+    <!-- Radiant Glowing Cyan & Electric Violet Orbs -->
+    <path
+        android:fillAlpha="0.48"
+        android:fillColor="#00F5FF"
+        android:pathData="M312,56m-84,0a84,84 0,1 1,168 0a84,84 0,1 1,-168 0" />
+    <path
+        android:fillAlpha="0.40"
+        android:fillColor="#4F46E5"
+        android:pathData="M36,184m-80,0a80,80 0,1 1,160 0a80,80 0,1 1,-160 0" />
+
+    <!-- Vivid Concentric Blink Radar Rings behind Logo -->
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M180,98m-64,0a64,64 0,1 1,128 0a64,64 0,1 1,-128 0"
-        android:strokeAlpha="0.44"
-        android:strokeColor="#80EEFF"
-        android:strokeWidth="2.2" />
+        android:strokeAlpha="0.68"
+        android:strokeColor="#99FAFF"
+        android:strokeWidth="2.6" />
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M180,98m-98,0a98,98 0,1 1,196 0a98,98 0,1 1,-196 0"
-        android:strokeAlpha="0.30"
-        android:strokeColor="#80EEFF"
-        android:strokeWidth="1.8" />
+        android:strokeAlpha="0.46"
+        android:strokeColor="#00F0FF"
+        android:strokeWidth="2.0" />
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M180,98m-136,0a136,136 0,1 1,272 0a136,136 0,1 1,-272 0"
-        android:strokeAlpha="0.20"
+        android:strokeAlpha="0.30"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="1.5" />
+        android:strokeWidth="1.6" />
 
-    <!-- Bright Sparkle Stars & Signal Nodes -->
+    <!-- Bright Starlight Sparkles -->
     <path
-        android:fillAlpha="0.90"
-        android:fillColor="#80EEFF"
-        android:pathData="M56,52 L59,60 L67,63 L59,66 L56,74 L53,66 L45,63 L53,60 Z" />
+        android:fillAlpha="1.0"
+        android:fillColor="#99FAFF"
+        android:pathData="M56,52 L59.5,60.5 L68,64 L59.5,67.5 L56,76 L52.5,67.5 L44,64 L52.5,60.5 Z" />
     <path
-        android:fillAlpha="0.88"
+        android:fillAlpha="0.96"
         android:fillColor="#FFFFFF"
-        android:pathData="M304,132 L306.6,138.4 L313,141 L306.6,143.6 L304,150 L301.4,143.6 L295,141 L301.4,138.4 Z" />
+        android:pathData="M304,132 L307,139 L314,142 L307,145 L304,152 L301,145 L294,142 L301,139 Z" />
     <path
-        android:fillAlpha="0.78"
-        android:fillColor="#00E5FF"
-        android:pathData="M94,202m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0" />
+        android:fillAlpha="0.92"
+        android:fillColor="#00F5FF"
+        android:pathData="M94,202m-4.8,0a4.8,4.8 0,1 1,9.6 0a4.8,4.8 0,1 1,-9.6 0" />
     <path
-        android:fillAlpha="0.80"
+        android:fillAlpha="0.92"
         android:fillColor="#FFFFFF"
-        android:pathData="M274,40m-3.2,0a3.2,3.2 0,1 1,6.4 0a3.2,3.2 0,1 1,-6.4 0" />
+        android:pathData="M274,40m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0" />
 </vector>

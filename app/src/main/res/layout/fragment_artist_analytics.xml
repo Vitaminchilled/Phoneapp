@@ -90,7 +90,7 @@
         android:layout_marginTop="16dp"
         android:layout_marginBottom="8dp"
         android:text="Fan Roster"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/text_on_brand"
         android:textSize="16sp"
         android:textStyle="bold" />
 
