@@ -4,6 +4,39 @@ A chronological engineering log of all architectural upgrades, new features, fir
 
 ---
 
+## Release Summary — `v2.1.0` (Ultra-Vibrant Electric-Blue Artwork, Cropped Login Backdrop & Tactile Motion)
+
+### 1. Ultra-Vibrant Electric-Blue & Neon-Cyan Visual Overhaul
+- **Backgrounds & Aurora Drawables:**
+  - Redesigned `bg_dashboard_backdrop.xml` (`112dp × 200dp`, viewport `360 × 640`), `bg_auth_wave.xml` (`180dp × 170dp`, viewport `360 × 340`), `bg_header_gradient.xml`, `bg_hero_banner_blue.xml`, and `bg_hero_banner_overlay.xml` with a vivid deep royal sapphire (`#061D6E`) → electric blue (`#0B47E8` / `#0080FF`) → neon cyan (`#00F0FF`) palette, diagonal light beams, glowing ambient orbs, concentric radar rings, starlight sparkles, and a high-contrast Blink Eye + lightning bolt beacon watermark.
+  - Updated `bg_card_rounded.xml` and `bg_hero_tint.xml` to crisp translucent frosted white surfaces (`#F2FFFFFF` / `#EBEEF9FF`) with luminous cyan/ice borders so background artwork shines smoothly around and behind every card.
+  - Replaced opaque root background colors on `fragment_artist_analytics.xml` and `fragment_ble_telemetry.xml` with `@android:color/transparent` so the vibrant backdrop spans every dashboard tab consistently.
+  - Updated `docs/assets/blink-banner.svg` and recaptured all **11 live screenshots** in `docs/screenshots/` on Pixel 10 (`01_login.png` – `11_admin_telemetry.png`).
+
+### 2. Non-Squeezed Edge-Cropped Login Page Backdrop (`activity_login.xml`)
+- **Problem:** Setting `@drawable/bg_dashboard_backdrop` directly on `ScrollView`'s `android:background` caused Android to stretch/squeeze the `9:16` vector via `fitXY` on taller screen aspect ratios, distorting circular radar rings and the bottom-right Blink beacon emblem; `ivAuthWave` also used `scaleType="fitXY"`.
+- **Fix (without changing `bg_dashboard_backdrop.xml` dimensions):**
+  - Wrapped `activity_login.xml` in a root `FrameLayout` with a full-screen `ImageView` (`ivLoginBackdrop`) rendering `@drawable/bg_dashboard_backdrop` using `android:scaleType="centerCrop"`, preserving exact proportions and cleanly cutting off overflowing edges.
+  - Made `mainLoginLayout` (`ScrollView`) transparent over the backdrop so window insets and `UiAnimations.enhanceScreen` continue targeting the scrollable content cleanly.
+  - Updated `ivAuthWave` (`@drawable/bg_auth_wave`) to `android:layout_height="wrap_content"`, `android:adjustViewBounds="true"`, and `android:scaleType="fitCenter"` so the concentric radar rings behind the Blink logo remain perfectly circular.
+
+### 3. Tactile Motion & Micro-Interaction Engine (`UiAnimations.kt`)
+- Created `app/src/main/java/com/example/phoneapp/ui/UiAnimations.kt`, `res/anim/blink_fade_slide_in.xml`, `res/anim/blink_fade_slide_out.xml`, and `res/values/ids.xml`, wired across all **5 Activities** (`Login`, `Register`, `FanDashboard`, `ArtistDashboard`, `AdminDashboard`) and **9 Fragments**:
+  - **Springy Button Bounce + Haptics (`attachButtonBounce`):** Scales buttons to `0.93x` with `HapticFeedbackConstants.VIRTUAL_KEY` on touch-down and springs back with `OvershootInterpolator(2.1f)` on release.
+  - **Input Focus Lift (`attachInputFocusLift`):** Gently scales focused `EditText` inputs (`1.015x`) with a `3dp` `translationZ` lift.
+  - **Staggered Screen/Tab Entrances (`animateStaggeredEntrance`):** Cascades direct child sections into view with smooth alpha and `18dp` upward slide.
+  - **Ambient Floating Hero Pulse & Wave Drift (`startFloatingPulse`, `startAmbientWaveDrift`):** Gently pulses the Blink logo, hero illustrations, and auth wave artwork with lifecycle-safe window-detach cancellation.
+  - **Action Confirmation Pop & Validation Error Shake (`animatePulseTap`, `animateErrorShake`):** Adds celebratory scale-pop on actions/toggles and horizontal shake on error banners.
+  - **Interactive List Rows (`attachInteractiveRow`):** Adds press-depth feedback on `ListView` items and resets `scaleX`/`scaleY` cleanly for recycled rows.
+
+### 4. Stability & Lint Fixes
+- Fixed `UiAnimations.findPrimaryContentColumn` to unwrap only 2-child `FrameLayout` containers (preventing unintended unwrapping of `BroadcastFragment`'s 2-child `LinearLayout`).
+- Reset recycled `ListView` row scale in `attachInteractiveRow` and added missing `headerLayout` IDs on `activity_artist_dashboard.xml` and `activity_admin_dashboard.xml`.
+- Kept `bg_dashboard_backdrop.xml` within Android Lint's `200dp` vector size guideline (`112dp × 200dp`, `0` lint errors).
+- Verified `:app:assembleDebug`, `:app:testDebugUnitTest` (**36/36 passed**), and `:app:lintDebug` (**0 errors**).
+
+---
+
 ## Release Summary — `v2.0.0` (Blink Full-Role Platform & Live Demo Release)
 
 ### 1. Project Cleanup & Package Restructuring

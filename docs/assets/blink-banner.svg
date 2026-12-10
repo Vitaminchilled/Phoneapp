@@ -1,54 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Blink IoT Fan Notification Platform Banner">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#051338"/>
-      <stop offset="50%" stop-color="#0B2E8A"/>
-      <stop offset="100%" stop-color="#1D4ED8"/>
+      <stop offset="0%" stop-color="#020A2E"/>
+      <stop offset="45%" stop-color="#0B47E8"/>
+      <stop offset="82%" stop-color="#0080FF"/>
+      <stop offset="100%" stop-color="#05217A"/>
     </linearGradient>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#60A5FA"/>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#031047" stop-opacity="0.80"/>
+      <stop offset="55%" stop-color="#0C3BE0" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.52"/>
     </linearGradient>
     <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <rect width="1200" height="320" rx="24" fill="url(#bgGrad)"/>
 
-  <!-- Decorative deep-blue signal waves -->
-  <path d="M0,255 C240,195 420,310 680,245 C900,190 1050,260 1200,220 L1200,320 L0,320 Z" fill="#0A1E56" opacity="0.65"/>
-  <path d="M0,285 C280,235 490,325 760,270 C960,230 1090,285 1200,258 L1200,320 L0,320 Z" fill="#1E40AF" opacity="0.45"/>
-  <circle cx="1040" cy="70" r="140" fill="url(#glow)"/>
-  <circle cx="170" cy="160" r="110" fill="url(#glow)"/>
+  <!-- Vivid diagonal electric cyan light beam -->
+  <polygon points="720,0 940,0 740,320 520,320" fill="#00F0FF" opacity="0.20"/>
+
+  <!-- Decorative vibrant aurora signal waves -->
+  <path d="M0,248 C240,186 420,304 680,238 C900,182 1050,256 1200,214 L1200,320 L0,320 Z" fill="url(#waveGrad)"/>
+  <path d="M0,282 C280,232 490,322 760,266 C960,224 1090,282 1200,252 L1200,320 L0,320 Z" fill="#00F0FF" opacity="0.26"/>
+  <path d="M0,248 C240,186 420,304 680,238 C900,182 1050,256 1200,214" fill="none" stroke="#8CFFFF" stroke-width="2.5" opacity="0.78"/>
+  <circle cx="1040" cy="70" r="155" fill="url(#glow)"/>
+  <circle cx="170" cy="160" r="125" fill="url(#glow)"/>
 
   <!-- Blink Logo Mark -->
   <g transform="translate(105, 95)">
-    <rect x="0" y="0" width="130" height="130" rx="30" fill="#0A1E56" stroke="#38BDF8" stroke-width="3"/>
+    <rect x="0" y="0" width="130" height="130" rx="30" fill="#031047" stroke="#00F0FF" stroke-width="3.2"/>
     <!-- Signal rings -->
-    <circle cx="65" cy="65" r="46" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="14 8" opacity="0.7"/>
-    <circle cx="65" cy="65" r="32" fill="none" stroke="#60A5FA" stroke-width="3" opacity="0.9"/>
+    <circle cx="65" cy="65" r="46" fill="none" stroke="#00F0FF" stroke-width="3" stroke-dasharray="14 8" opacity="0.82"/>
+    <circle cx="65" cy="65" r="32" fill="none" stroke="#66F4FF" stroke-width="3" opacity="0.95"/>
     <!-- Lightning / LED beacon core -->
-    <polygon points="70,30 43,70 63,70 57,100 87,58 67,58" fill="#38BDF8"/>
+    <polygon points="70,30 43,70 63,70 57,100 87,58 67,58" fill="#FFFFFF"/>
   </g>
 
   <!-- Title & Tagline -->
   <text x="275" y="142" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" fill="#FFFFFF" letter-spacing="1">Blink</text>
-  <text x="278" y="186" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#BAE6FD">IoT Fan Notification &amp; ESP32 BLE LED Platform</text>
+  <text x="278" y="186" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#CCF7FF">IoT Fan Notification &amp; ESP32 BLE LED Platform</text>
 
   <!-- Feature Pills -->
   <g transform="translate(278, 212)" font-family="Segoe UI, -apple-system, Roboto, sans-serif" font-size="15" font-weight="600">
-    <rect x="0" y="0" width="142" height="34" rx="17" fill="#0F2C7D" stroke="#38BDF8" stroke-width="1.5"/>
-    <text x="71" y="22" text-anchor="middle" fill="#E0F2FE">Android • Kotlin</text>
+    <rect x="0" y="0" width="142" height="34" rx="17" fill="#04185E" stroke="#00F0FF" stroke-width="1.6"/>
+    <text x="71" y="22" text-anchor="middle" fill="#E0FCFF">Android • Kotlin</text>
 
-    <rect x="156" y="0" width="150" height="34" rx="17" fill="#0F2C7D" stroke="#38BDF8" stroke-width="1.5"/>
-    <text x="231" y="22" text-anchor="middle" fill="#E0F2FE">ESP32 BLE GATT</text>
+    <rect x="156" y="0" width="150" height="34" rx="17" fill="#04185E" stroke="#00F0FF" stroke-width="1.6"/>
+    <text x="231" y="22" text-anchor="middle" fill="#E0FCFF">ESP32 BLE GATT</text>
 
-    <rect x="320" y="0" width="188" height="34" rx="17" fill="#0F2C7D" stroke="#38BDF8" stroke-width="1.5"/>
-    <text x="414" y="22" text-anchor="middle" fill="#E0F2FE">Fan • Artist • Admin</text>
+    <rect x="320" y="0" width="188" height="34" rx="17" fill="#04185E" stroke="#00F0FF" stroke-width="1.6"/>
+    <text x="414" y="22" text-anchor="middle" fill="#E0FCFF">Fan • Artist • Admin</text>
 
-    <rect x="522" y="0" width="176" height="34" rx="17" fill="#0F2C7D" stroke="#38BDF8" stroke-width="1.5"/>
-    <text x="610" y="22" text-anchor="middle" fill="#E0F2FE">Foreground Sync</text>
+    <rect x="522" y="0" width="176" height="34" rx="17" fill="#04185E" stroke="#00F0FF" stroke-width="1.6"/>
+    <text x="610" y="22" text-anchor="middle" fill="#E0FCFF">Tactile Motion UI</text>
   </g>
 </svg>

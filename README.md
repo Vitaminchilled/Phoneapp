@@ -11,14 +11,29 @@
 
 **Blink** is an end-to-end **IoT Fan Notification & Hardware Beacon Platform** built for Android (Kotlin) and ESP32 (Arduino C++). Creators broadcast live announcements and LED triggers (`Blink`, `Solid On`, `Off`), fans sync with their favorite artists and pair personal ESP32 BLE beacons that light up automatically—even while the app runs in the background—and platform admins manage creator verification, content moderation, and BLE fleet health.
 
-> 📋 For a full chronological breakdown of features, bug fixes, and architectural decisions, see **[DEVLOG.md](DEVLOG.md)**.
+> 📋 For a full chronological breakdown of features, UI/motion upgrades, bug fixes, and architectural decisions, see **[DEVLOG.md](DEVLOG.md)**.
+> 🍎 Looking for iPhone, iPad, or Mac? See the native SwiftUI & CoreBluetooth port at **[Vitaminchilled/PhoneappAPPLEPORT](https://github.com/Vitaminchilled/PhoneappAPPLEPORT)**.
 
 ---
 
-## Screenshots
+## What's New in `v2.1.0` — Vibrant Visual Identity & Tactile Motion
+
+- **Ultra-Vibrant Electric-Blue & Neon-Cyan Backdrops:** Redesigned all screen backgrounds, headers, and hero banners (`bg_dashboard_backdrop.xml`, `bg_auth_wave.xml`, `bg_header_gradient.xml`, `bg_hero_banner_blue.xml`) with a high-contrast royal sapphire → electric blue → neon cyan aurora palette, diagonal light beams, concentric radar rings, starlight sparkles, and a luminous Blink Eye beacon watermark, paired with crisp translucent frosted cards (`bg_card_rounded.xml`, `bg_hero_tint.xml`).
+- **Undistorted Edge-Cropped Login Backdrop:** Moved `bg_dashboard_backdrop` in `activity_login.xml` into a full-screen `ImageView` (`scaleType="centerCrop"`) behind the transparent `ScrollView` and updated `ivAuthWave` to `adjustViewBounds="true"` + `scaleType="fitCenter"`. The artwork preserves its exact vector proportions and cleanly crops overflowing edges instead of squeezing on tall screens.
+- **Tactile Motion & Micro-Interaction Engine (`UiAnimations.kt`):**
+  - **Springy Button Bounce + Haptics:** Tactile press-down scale (`0.93x`) with virtual-key haptic feedback and overshoot spring release on every button across all 5 Activities and 9 Fragments.
+  - **Input Focus Lift:** Text fields subtly scale (`1.015x`) and lift (`3dp`) when focused.
+  - **Staggered Screen & Tab Entrances:** Cards and sections cascade smoothly upward into view on screen/tab switch, paired with custom cross-activity slide-fade transitions (`blink_fade_slide_in.xml`, `blink_fade_slide_out.xml`).
+  - **Ambient Hero & Artwork Motion:** Continuous floating pulse on the Blink logo and screen hero illustrations plus subtle breathing drift on the authentication wave.
+  - **Action Pop & Error Shake Feedback:** Celebratory scale-pop (`animatePulseTap`) on successful actions/LED toggles and horizontal shake (`animateErrorShake`) on validation errors.
+  - **Interactive List Rows:** Subtle press-depth scaling on `ListView` cards with safe recycled-row scale resets.
+
+---
+
+## Screenshots (Updated for `v2.1.0`)
 
 ### Authentication & Onboarding
-| Blink Sign-In (Quick Demo Roles) | Create Account (Fan / Artist) |
+| Blink Sign-In (Cropped Backdrop & Quick Demo Roles) | Create Account (Fan / Artist) |
 | :---: | :---: |
 | <img src="docs/screenshots/01_login.png" alt="Blink Login Screen" width="270"/> | <img src="docs/screenshots/02_register.png" alt="Blink Register Screen" width="270"/> |
 
@@ -168,11 +183,12 @@ Phoneapp/
 │       │   │   ├── model/      # FanProfile, Notification
 │       │   │   ├── sync/       # NotificationSyncWorker, NotificationSyncScheduler
 │       │   │   └── ui/
+│       │   │       ├── UiAnimations.kt # Spring button bounce, focus lift, staggered entrances, hero pulse & error shake
 │       │   │       ├── login/  # LoginActivity, RegisterActivity
 │       │   │       ├── fan/    # FanDashboardActivity, NotificationsFragment, Esp32Fragment, SubscriptionsFragment
 │       │   │       ├── artist/ # ArtistDashboardActivity, BroadcastFragment, InviteCodesFragment, ArtistAnalyticsFragment
 │       │   │       └── admin/  # AdminDashboardActivity, ArtistVerificationFragment, ModerationFragment, BleTelemetryFragment
-│       │   └── res/            # Deep-blue Blink theme, custom vector illustrations, layouts, nav menus
+│       │   └── res/            # Ultra-vibrant electric-blue theme, custom vector backdrops, anims, layouts, nav menus
 │       └── test/               # 36 unit & Robolectric tests across 8 test files
 ├── firmware/
 │   └── esp32_command_node.ino  # ESP32 BLE GATT LED & Heartbeat firmware

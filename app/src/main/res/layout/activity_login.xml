@@ -1,25 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/mainLoginLayout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/bg_dashboard_backdrop"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true">
+    android:layout_height="match_parent">
 
-    <FrameLayout
+    <!-- Full-screen Vibrant Backdrop (centerCrop preserves proportions & cuts off overflow instead of squeezing) -->
+    <ImageView
+        android:id="@+id/ivLoginBackdrop"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_dashboard_backdrop" />
 
-        <!-- Deep Vibrant Blue Wave Background Artwork -->
-        <ImageView
-            android:id="@+id/ivAuthWave"
+    <ScrollView
+        android:id="@+id/mainLoginLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:fillViewport="true"
+        android:fitsSystemWindows="true">
+
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="350dp"
-            android:contentDescription="@string/cd_background_art"
-            android:scaleType="fitXY"
-            android:src="@drawable/bg_auth_wave" />
+            android:layout_height="wrap_content">
+
+            <!-- Deep Vibrant Blue Wave Background Artwork (natural aspect ratio, no squeezing) -->
+            <ImageView
+                android:id="@+id/ivAuthWave"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/cd_background_art"
+                android:scaleType="fitCenter"
+                android:src="@drawable/bg_auth_wave" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -215,6 +229,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-        </LinearLayout>
-    </FrameLayout>
-</ScrollView>
+            </LinearLayout>
+        </FrameLayout>
+    </ScrollView>
+</FrameLayout>
