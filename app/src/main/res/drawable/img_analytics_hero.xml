@@ -7,25 +7,25 @@
 
     <path
         android:fillAlpha="0.22"
-        android:fillColor="#00E5FF"
+        android:fillColor="#FFF4EB"
         android:pathData="M42,42m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
 
-    <!-- Chart Bars -->
+    <!-- Chart Bars (Light Grey -> Soft Apricot -> White) -->
     <path
-        android:fillColor="#80D8FF"
+        android:fillColor="#DCE1E8"
         android:pathData="M20,48h10v16h-10z" />
     <path
-        android:fillColor="#00E5FF"
+        android:fillColor="#FFE0C6"
         android:pathData="M37,38h10v26h-10z" />
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M54,26h10v38h-10z" />
 
-    <!-- Upward Neon Trend Line -->
+    <!-- Upward Soft Ivory Trend Line -->
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M22,36 L38,28 L52,32 L64,18"
-        android:strokeColor="#00E5FF"
+        android:strokeColor="#FFF4EB"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="3.2" />

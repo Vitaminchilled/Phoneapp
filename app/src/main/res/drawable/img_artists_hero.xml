@@ -7,25 +7,25 @@
 
     <path
         android:fillAlpha="0.22"
-        android:fillColor="#00E5FF"
+        android:fillColor="#FFF4EB"
         android:pathData="M42,42m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
 
-    <!-- Vinyl / Stage Disc -->
+    <!-- Neutral Slate Vinyl / Stage Disc -->
     <path
-        android:fillColor="#071B52"
+        android:fillColor="#4E5562"
         android:pathData="M42,42m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0"
-        android:strokeColor="#80D8FF"
+        android:strokeColor="#ECEFF3"
         android:strokeWidth="2.4" />
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M42,42m-16,0a16,16 0,1 1,32 0a16,16 0,1 1,-32 0"
-        android:strokeAlpha="0.5"
-        android:strokeColor="#00E5FF"
+        android:strokeAlpha="0.55"
+        android:strokeColor="#F7BA89"
         android:strokeWidth="1.6" />
 
-    <!-- Center Glowing Star Emblem -->
+    <!-- Center Warm Apricot Star Emblem -->
     <path
-        android:fillColor="#00E5FF"
+        android:fillColor="#F4A267"
         android:pathData="M42,29 L45.6,37.2 L54.5,38.1 L47.8,44 L49.8,52.8 L42,48.2 L34.2,52.8 L36.2,44 L29.5,38.1 L38.4,37.2 Z" />
     <path
         android:fillColor="#FFFFFF"

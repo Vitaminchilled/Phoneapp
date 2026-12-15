@@ -5,10 +5,10 @@
     android:viewportWidth="84"
     android:viewportHeight="84">
 
-    <!-- Luminous Backdrop Halo -->
+    <!-- Soft Frosted Backdrop Halo -->
     <path
         android:fillAlpha="0.22"
-        android:fillColor="#00E5FF"
+        android:fillColor="#FFF4EB"
         android:pathData="M42,42m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
 
     <!-- Bell Body -->
@@ -18,16 +18,16 @@
 
     <!-- Bell Clapper -->
     <path
-        android:fillColor="#80D8FF"
+        android:fillColor="#E2E6EC"
         android:pathData="M36,60 C36,63.3 38.7,66 42,66 C45.3,66 48,63.3 48,60 Z" />
 
     <!-- Blink Spark Alert Dot -->
     <path
-        android:fillAlpha="0.35"
-        android:fillColor="#00E5FF"
+        android:fillAlpha="0.34"
+        android:fillColor="#FFF2E6"
         android:pathData="M58,24m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
     <path
-        android:fillColor="#00E5FF"
+        android:fillColor="#4E5562"
         android:pathData="M58,24m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
     <path
         android:fillColor="#FFFFFF"

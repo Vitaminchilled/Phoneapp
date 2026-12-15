@@ -9,15 +9,15 @@
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M29,43 C23,49 23,59 29,65"
-        android:strokeAlpha="0.7"
-        android:strokeColor="#80E8FF"
+        android:strokeAlpha="0.78"
+        android:strokeColor="#FFE4CC"
         android:strokeLineCap="round"
         android:strokeWidth="3.2" />
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M79,43 C85,49 85,59 79,65"
-        android:strokeAlpha="0.7"
-        android:strokeColor="#80E8FF"
+        android:strokeAlpha="0.78"
+        android:strokeColor="#FFE4CC"
         android:strokeLineCap="round"
         android:strokeWidth="3.2" />
 
@@ -29,15 +29,15 @@
         android:strokeLineJoin="round"
         android:strokeWidth="4.2" />
 
-    <!-- Glowing Cyan LED Iris Halo -->
+    <!-- Soft Apricot LED Iris Halo -->
     <path
-        android:fillAlpha="0.35"
-        android:fillColor="#00E5FF"
+        android:fillAlpha="0.34"
+        android:fillColor="#FFD8B8"
         android:pathData="M54,54m-13,0a13,13 0,1 1,26 0a13,13 0,1 1,-26 0" />
 
     <!-- Crisp Luminous Blink Core -->
     <path
-        android:fillColor="#00E5FF"
+        android:fillColor="#FCE1CA"
         android:pathData="M54,54m-8.5,0a8.5,8.5 0,1 1,17 0a8.5,8.5 0,1 1,-17 0" />
 
     <!-- 4-Point Blink Spark Flare inside Core -->

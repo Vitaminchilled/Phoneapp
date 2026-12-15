@@ -7,14 +7,14 @@
 
     <path
         android:fillAlpha="0.22"
-        android:fillColor="#00E5FF"
+        android:fillColor="#FFF4EB"
         android:pathData="M42,42m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
 
-    <!-- Deep Sapphire Shield with Glowing Cyan Rim -->
+    <!-- Balanced Slate-Grey Shield with Warm Apricot Rim -->
     <path
-        android:fillColor="#071E5C"
+        android:fillColor="#4E5562"
         android:pathData="M42,14 L64,23 L64,42 C64,55.5 54.5,66.2 42,70 C29.5,66.2 20,55.5 20,42 L20,23 Z"
-        android:strokeColor="#00E5FF"
+        android:strokeColor="#FFE2C9"
         android:strokeWidth="2.8" />
 
     <!-- Verified Checkmark -->

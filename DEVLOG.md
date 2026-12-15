@@ -4,6 +4,27 @@ A chronological engineering log of all architectural upgrades, new features, fir
 
 ---
 
+## Release Summary — `v2.2.0` (Balanced Light Orange & Light Grey Colorway + Verified Artist Screenshots)
+
+### 1. Balanced Light Orange & Light Grey Theme Overhaul
+- **Color Palette & Tokens (`colors.xml`, `themes.xml`, `Color.kt`, `Theme.kt`):**
+  - Replaced the deep-blue palette with a refined, non-overpowering **Light Orange & Light Grey** theme:
+    - Airy light-grey surfaces (`#EFF1F4` app canvas, `#F5F6F8` inputs, `#ECEFF3` secondary tonal containers, `#DDE1E8` card strokes) paired with calm charcoal-slate typography (`#2B2F38` primary, `#69707D` secondary).
+    - Warm light-orange brand accents (`#E68443` primary, `#EE9658` mid gradient, `#F6B685` soft peach highlights, `#FCE9DA` pale apricot container, `#B85E25` legible warm-orange text links).
+    - Balanced tonal contrast so primary light-orange CTAs stand out cleanly against calm light-grey tonal/secondary controls without clashing.
+- **Vector Artwork & Icons (17 Drawables):**
+  - Redesigned `bg_dashboard_backdrop.xml` (light-grey aurora canvas with gentle soft-orange waves, orbs, and bottom-right Blink beacon), `bg_auth_wave.xml`, `bg_header_gradient.xml`, `bg_hero_banner_blue.xml`, `bg_hero_banner_overlay.xml`, `bg_card_rounded.xml`, and `bg_hero_tint.xml`.
+  - Updated `ic_app_logo.xml`, `ic_launcher_background.xml`, `ic_launcher_foreground.xml`, and all 7 screen hero illustrations (`img_alerts_hero.xml`, `img_esp32_hero.xml`, `img_artists_hero.xml`, `img_broadcast_hero.xml`, `img_invites_hero.xml`, `img_analytics_hero.xml`, `img_admin_shield.xml`) using balanced slate-grey & warm light-orange accents.
+  - Applied the same `centerCrop` full-screen backdrop and `adjustViewBounds` top wave framing to `activity_register.xml` (matching `activity_login.xml`).
+
+### 2. Fixed Artist Studio Screenshots & Refreshed README Visuals
+- Fixed an issue where `06_artist_broadcast.png`, `07_artist_invites.png`, and `08_artist_analytics.png` previously showed the Fan Hub instead of the Artist Studio.
+- Recaptured all **11 live screenshots** on Pixel 10 with strict `mCurrentFocus` verification across `LoginActivity`, `RegisterActivity`, `FanDashboardActivity`, `ArtistDashboardActivity`, and `AdminDashboardActivity`, and visually verified every screenshot.
+- Updated `docs/assets/blink-banner.svg` to match the Light Orange & Light Grey identity.
+- Verified `:app:assembleDebug`, `:app:testDebugUnitTest` (**36/36 passed**), and `:app:lintDebug` (**0 errors**).
+
+---
+
 ## Release Summary — `v2.1.0` (Ultra-Vibrant Electric-Blue Artwork, Cropped Login Backdrop & Tactile Motion)
 
 ### 1. Ultra-Vibrant Electric-Blue & Neon-Cyan Visual Overhaul

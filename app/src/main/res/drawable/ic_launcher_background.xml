@@ -6,7 +6,7 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Deep Midnight Sapphire to Electric Cobalt Gradient -->
+    <!-- Balanced Slate-Grey to Light-Orange Gradient -->
     <path android:pathData="M0,0h108v108h-108z">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -15,20 +15,20 @@
                 android:startX="0"
                 android:startY="0"
                 android:type="linear">
-                <item android:color="#04123D" android:offset="0.0" />
-                <item android:color="#0A34B5" android:offset="0.52" />
-                <item android:color="#00A8FF" android:offset="1.0" />
+                <item android:color="#545B66" android:offset="0.0" />
+                <item android:color="#DD7F40" android:offset="0.54" />
+                <item android:color="#F5B17C" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Soft Luminous Halo Rings -->
+    <!-- Soft Warm Halo Rings -->
     <path
-        android:fillAlpha="0.16"
-        android:fillColor="#00E5FF"
+        android:fillAlpha="0.18"
+        android:fillColor="#FFE5CE"
         android:pathData="M54,54m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0" />
     <path
         android:fillAlpha="0.18"
-        android:fillColor="#40C4FF"
+        android:fillColor="#FFFFFF"
         android:pathData="M54,54m-28,0a28,28 0,1 1,56 0a28,28 0,1 1,-56 0" />
 </vector>

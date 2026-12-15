@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Android-Kotlin-1D4ED8?style=for-the-badge&logo=android&logoColor=white" alt="Android Kotlin"/>
-  <img src="https://img.shields.io/badge/Hardware-ESP32%20BLE%20GATT-0B2E8A?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32 BLE"/>
-  <img src="https://img.shields.io/badge/Sync-WorkManager%20%2B%20Foreground%20BLE-0284C7?style=for-the-badge" alt="Background Sync"/>
-  <img src="https://img.shields.io/badge/Unit%20%26%20UI%20Tests-36%2F36%20Passing-16A34A?style=for-the-badge" alt="Tests Passing"/>
+  <img src="https://img.shields.io/badge/Android-Kotlin-E68443?style=for-the-badge&logo=android&logoColor=white" alt="Android Kotlin"/>
+  <img src="https://img.shields.io/badge/Hardware-ESP32%20BLE%20GATT-69707D?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32 BLE"/>
+  <img src="https://img.shields.io/badge/Sync-WorkManager%20%2B%20Foreground%20BLE-B85E25?style=for-the-badge" alt="Background Sync"/>
+  <img src="https://img.shields.io/badge/Unit%20%26%20UI%20Tests-36%2F36%20Passing-2A9D7C?style=for-the-badge" alt="Tests Passing"/>
 </p>
 
 **Blink** is an end-to-end **IoT Fan Notification & Hardware Beacon Platform** built for Android (Kotlin) and ESP32 (Arduino C++). Creators broadcast live announcements and LED triggers (`Blink`, `Solid On`, `Off`), fans sync with their favorite artists and pair personal ESP32 BLE beacons that light up automatically—even while the app runs in the background—and platform admins manage creator verification, content moderation, and BLE fleet health.
@@ -16,21 +16,16 @@
 
 ---
 
-## What's New in `v2.1.0` — Vibrant Visual Identity & Tactile Motion
+## What's New in `v2.2.0` — Balanced Light Orange & Light Grey Theme + Verified Artist Screenshots
 
-- **Ultra-Vibrant Electric-Blue & Neon-Cyan Backdrops:** Redesigned all screen backgrounds, headers, and hero banners (`bg_dashboard_backdrop.xml`, `bg_auth_wave.xml`, `bg_header_gradient.xml`, `bg_hero_banner_blue.xml`) with a high-contrast royal sapphire → electric blue → neon cyan aurora palette, diagonal light beams, concentric radar rings, starlight sparkles, and a luminous Blink Eye beacon watermark, paired with crisp translucent frosted cards (`bg_card_rounded.xml`, `bg_hero_tint.xml`).
-- **Undistorted Edge-Cropped Login Backdrop:** Moved `bg_dashboard_backdrop` in `activity_login.xml` into a full-screen `ImageView` (`scaleType="centerCrop"`) behind the transparent `ScrollView` and updated `ivAuthWave` to `adjustViewBounds="true"` + `scaleType="fitCenter"`. The artwork preserves its exact vector proportions and cleanly crops overflowing edges instead of squeezing on tall screens.
-- **Tactile Motion & Micro-Interaction Engine (`UiAnimations.kt`):**
-  - **Springy Button Bounce + Haptics:** Tactile press-down scale (`0.93x`) with virtual-key haptic feedback and overshoot spring release on every button across all 5 Activities and 9 Fragments.
-  - **Input Focus Lift:** Text fields subtly scale (`1.015x`) and lift (`3dp`) when focused.
-  - **Staggered Screen & Tab Entrances:** Cards and sections cascade smoothly upward into view on screen/tab switch, paired with custom cross-activity slide-fade transitions (`blink_fade_slide_in.xml`, `blink_fade_slide_out.xml`).
-  - **Ambient Hero & Artwork Motion:** Continuous floating pulse on the Blink logo and screen hero illustrations plus subtle breathing drift on the authentication wave.
-  - **Action Pop & Error Shake Feedback:** Celebratory scale-pop (`animatePulseTap`) on successful actions/LED toggles and horizontal shake (`animateErrorShake`) on validation errors.
-  - **Interactive List Rows:** Subtle press-depth scaling on `ListView` cards with safe recycled-row scale resets.
+- **Harmonized Light Orange & Light Grey Colorway:** Redesigned the entire app palette (`colors.xml`, `themes.xml`, Compose `Color.kt`/`Theme.kt`, and all 17 vector drawables including `bg_dashboard_backdrop.xml`, `bg_auth_wave.xml`, `bg_header_gradient.xml`, `bg_hero_banner_blue.xml`, `ic_app_logo.xml`, launcher icons, and all screen hero illustrations) around an airy light-grey canvas (`#EFF1F4` / `#F3F4F6`) paired with warm light-orange accents (`#E68443` / `#EE9658` / `#F6B685`), soft frosted white cards (`#F7FFFFFF` with `#DDE1E8` light-grey borders), and calm slate-grey typography (`#2B2F38` / `#69707D`) so neither color overpowers the other.
+- **Undistorted Edge-Cropped Auth Backdrops:** Applied full-screen `centerCrop` backdrop rendering and `adjustViewBounds="true"` + `fitCenter` top wave artwork across both `activity_login.xml` and `activity_register.xml`, preserving exact vector proportions without stretching.
+- **Corrected Artist Studio Screenshots:** Recaptured all 11 live Pixel 10 screenshots in the new Light Orange & Light Grey colorway with strict Activity focus verification, fixing the Artist Studio section (`06_artist_broadcast.png`, `07_artist_invites.png`, `08_artist_analytics.png`) so it displays the actual Broadcast Composer, Invite Codes, and Subscriber Analytics screens.
+- **Tactile Motion & Micro-Interaction Engine (`UiAnimations.kt`):** Springy button bounce + haptics, input focus lift, staggered screen/tab entrances, ambient hero/logo pulses, action confirmation pops, validation error shakes, and interactive `ListView` rows across all 5 Activities and 9 Fragments.
 
 ---
 
-## Screenshots (Updated for `v2.1.0`)
+## Screenshots (Updated for `v2.2.0`)
 
 ### Authentication & Onboarding
 | Blink Sign-In (Cropped Backdrop & Quick Demo Roles) | Create Account (Fan / Artist) |
@@ -188,7 +183,7 @@ Phoneapp/
 │       │   │       ├── fan/    # FanDashboardActivity, NotificationsFragment, Esp32Fragment, SubscriptionsFragment
 │       │   │       ├── artist/ # ArtistDashboardActivity, BroadcastFragment, InviteCodesFragment, ArtistAnalyticsFragment
 │       │   │       └── admin/  # AdminDashboardActivity, ArtistVerificationFragment, ModerationFragment, BleTelemetryFragment
-│       │   └── res/            # Ultra-vibrant electric-blue theme, custom vector backdrops, anims, layouts, nav menus
+│       │   └── res/            # Balanced light-orange & light-grey theme, custom vector backdrops, anims, layouts, nav menus
 │       └── test/               # 36 unit & Robolectric tests across 8 test files
 ├── firmware/
 │   └── esp32_command_node.ino  # ESP32 BLE GATT LED & Heartbeat firmware

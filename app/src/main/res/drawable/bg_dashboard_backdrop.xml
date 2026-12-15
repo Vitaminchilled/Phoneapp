@@ -6,7 +6,7 @@
     android:viewportWidth="360"
     android:viewportHeight="640">
 
-    <!-- Vibrant Deep Royal Sapphire to Electric Blue Canvas -->
+    <!-- Airy Light Grey Base Canvas with Subtle Warm Balance -->
     <path android:pathData="M0,0h360v640h-360z">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -15,21 +15,21 @@
                 android:startX="0"
                 android:startY="0"
                 android:type="linear">
-                <item android:color="#061D6E" android:offset="0.0" />
-                <item android:color="#0B47E8" android:offset="0.45" />
-                <item android:color="#0080FF" android:offset="0.78" />
-                <item android:color="#05217A" android:offset="1.0" />
+                <item android:color="#F3F4F6" android:offset="0.0" />
+                <item android:color="#E9ECEF" android:offset="0.45" />
+                <item android:color="#F5F3F0" android:offset="0.78" />
+                <item android:color="#E5E8ED" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Vivid Diagonal Electric Light Beam -->
+    <!-- Gentle Diagonal Warm Apricot Light Beam -->
     <path
-        android:fillAlpha="0.24"
-        android:fillColor="#00F0FF"
+        android:fillAlpha="0.16"
+        android:fillColor="#F5A66D"
         android:pathData="M180,0 L310,0 L160,640 L30,640 Z" />
 
-    <!-- Vibrant Upper Electric-Cyan & Cobalt Aurora Wave -->
+    <!-- Soft Silver-Grey to Pale Peach Upper Aurora Wave -->
     <path android:pathData="M0,0 L360,0 L360,215 C284,274 196,174 112,224 C58,256 24,240 0,224 Z">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -38,28 +38,28 @@
                 android:startX="0"
                 android:startY="0"
                 android:type="linear">
-                <item android:color="#CC031047" android:offset="0.0" />
-                <item android:color="#990C3BE0" android:offset="0.58" />
-                <item android:color="#8000E5FF" android:offset="1.0" />
+                <item android:color="#B8DCE0E6" android:offset="0.0" />
+                <item android:color="#99ECEEF2" android:offset="0.56" />
+                <item android:color="#A6FBD8BC" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Glowing Mid-Screen Neon Cyan Wave Ribbon -->
+    <!-- Soft Mid-Screen Light Orange Ribbon -->
     <path
-        android:fillAlpha="0.40"
-        android:fillColor="#00F0FF"
+        android:fillAlpha="0.24"
+        android:fillColor="#F4A267"
         android:pathData="M0,292 C92,238 182,356 278,294 C318,268 342,268 360,280 L360,374 C276,336 196,432 106,382 C54,352 22,354 0,368 Z" />
 
-    <!-- Bold Neon Highlight Line Along Mid Wave -->
+    <!-- Delicate Warm Apricot Highlight Line Along Mid Wave -->
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M0,292 C92,238 182,356 278,294 C318,268 342,268 360,280"
-        android:strokeAlpha="0.72"
-        android:strokeColor="#8CFFFF"
-        android:strokeWidth="2.4" />
+        android:strokeAlpha="0.58"
+        android:strokeColor="#F09A5C"
+        android:strokeWidth="2.0" />
 
-    <!-- Rich Lower Deep-Midnight & Indigo Sweeping Wave -->
+    <!-- Soft Cool Light-Grey Lower Sweeping Wave -->
     <path android:pathData="M0,470 C80,420 166,518 258,462 C306,434 338,438 360,454 L360,640 L0,640 Z">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -68,101 +68,101 @@
                 android:startX="0"
                 android:startY="445"
                 android:type="linear">
-                <item android:color="#B30832BD" android:offset="0.0" />
-                <item android:color="#E6030E3D" android:offset="1.0" />
+                <item android:color="#B8DFE3EA" android:offset="0.0" />
+                <item android:color="#D9D3D8E0" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Vibrant Glowing Neon-Cyan & Electric-Violet Ambient Orbs -->
+    <!-- Balanced Soft Peach & Light Silver Ambient Orbs -->
     <path
-        android:fillAlpha="0.46"
-        android:fillColor="#00F0FF"
+        android:fillAlpha="0.28"
+        android:fillColor="#F7B27C"
         android:pathData="M326,80m-116,0a116,116 0,1 1,232 0a116,116 0,1 1,-232 0" />
     <path
-        android:fillAlpha="0.42"
-        android:fillColor="#59D9FF"
+        android:fillAlpha="0.30"
+        android:fillColor="#FCD8BC"
         android:pathData="M314,94m-58,0a58,58 0,1 1,116 0a58,58 0,1 1,-116 0" />
     <path
-        android:fillAlpha="0.44"
-        android:fillColor="#00E5FF"
+        android:fillAlpha="0.26"
+        android:fillColor="#F5A970"
         android:pathData="M30,540m-130,0a130,130 0,1 1,260 0a130,130 0,1 1,-260 0" />
     <path
-        android:fillAlpha="0.34"
-        android:fillColor="#4F46E5"
+        android:fillAlpha="0.28"
+        android:fillColor="#CFD5DE"
         android:pathData="M32,216m-90,0a90,90 0,1 1,180 0a90,90 0,1 1,-180 0" />
 
-    <!-- High-Contrast Blink Beacon Watermark & Concentric Radar Rings (Bottom-Right) -->
+    <!-- Subtle Blink Beacon Watermark & Concentric Radar Rings (Bottom-Right) -->
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M294,524m-54,0a54,54 0,1 1,108 0a54,54 0,1 1,-108 0"
-        android:strokeAlpha="0.72"
-        android:strokeColor="#66F4FF"
-        android:strokeWidth="2.8" />
+        android:strokeAlpha="0.54"
+        android:strokeColor="#E89355"
+        android:strokeWidth="2.4" />
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M294,524m-90,0a90,90 0,1 1,180 0a90,90 0,1 1,-180 0"
-        android:strokeAlpha="0.50"
-        android:strokeColor="#00E5FF"
-        android:strokeWidth="2.2" />
+        android:strokeAlpha="0.38"
+        android:strokeColor="#F0A56E"
+        android:strokeWidth="1.8" />
     <path
         android:fillColor="@android:color/transparent"
         android:pathData="M294,524m-128,0a128,128 0,1 1,256 0a128,128 0,1 1,-256 0"
-        android:strokeAlpha="0.32"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="1.8" />
+        android:strokeAlpha="0.40"
+        android:strokeColor="#B4BCC8"
+        android:strokeWidth="1.5" />
 
-    <!-- Luminous Blink Eye Crest -->
+    <!-- Refined Light-Orange Blink Eye Crest -->
     <path
-        android:fillAlpha="0.32"
-        android:fillColor="#00E5FF"
+        android:fillAlpha="0.22"
+        android:fillColor="#F29E61"
         android:pathData="M240,524 C256,496 274,488 294,488 C314,488 332,496 348,524 C332,552 314,560 294,560 C274,560 256,552 240,524 Z"
-        android:strokeAlpha="0.78"
-        android:strokeColor="#A6FAFF"
-        android:strokeWidth="3.4" />
+        android:strokeAlpha="0.65"
+        android:strokeColor="#E68949"
+        android:strokeWidth="3.0" />
     <path
-        android:fillAlpha="0.65"
-        android:fillColor="#00F0FF"
+        android:fillAlpha="0.55"
+        android:fillColor="#EC9151"
         android:pathData="M294,524m-19,0a19,19 0,1 1,38 0a19,19 0,1 1,-38 0" />
-    <!-- Bright Center Lightning Pulse Bolt -->
-    <path
-        android:fillAlpha="0.92"
-        android:fillColor="#FFFFFF"
-        android:pathData="M296,510 L286,525 L293,525 L291,538 L302,522 L295,522 Z" />
-
-    <!-- Top-Left Luminous Signal Arcs -->
-    <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M48,118m-46,0a46,46 0,1 1,92 0a46,46 0,1 1,-92 0"
-        android:strokeAlpha="0.48"
-        android:strokeColor="#80F6FF"
-        android:strokeWidth="2.2" />
-    <path
-        android:fillColor="@android:color/transparent"
-        android:pathData="M48,118m-78,0a78,78 0,1 1,156 0a78,78 0,1 1,-156 0"
-        android:strokeAlpha="0.28"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="1.6" />
-
-    <!-- Bright Starlight Sparkles & Glowing Nodes -->
+    <!-- Crisp White Center Lightning Bolt -->
     <path
         android:fillAlpha="0.95"
         android:fillColor="#FFFFFF"
-        android:pathData="M78,162 L81.5,170.5 L90,174 L81.5,177.5 L78,186 L74.5,177.5 L66,174 L74.5,170.5 Z" />
+        android:pathData="M296,510 L286,525 L293,525 L291,538 L302,522 L295,522 Z" />
+
+    <!-- Top-Left Soft Grey & Apricot Signal Arcs -->
     <path
-        android:fillAlpha="0.90"
-        android:fillColor="#80FAFF"
-        android:pathData="M310,278 L313,285 L320,288 L313,291 L310,298 L307,291 L300,288 L307,285 Z" />
+        android:fillColor="@android:color/transparent"
+        android:pathData="M48,118m-46,0a46,46 0,1 1,92 0a46,46 0,1 1,-92 0"
+        android:strokeAlpha="0.42"
+        android:strokeColor="#EFA26A"
+        android:strokeWidth="2.0" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M48,118m-78,0a78,78 0,1 1,156 0a78,78 0,1 1,-156 0"
+        android:strokeAlpha="0.38"
+        android:strokeColor="#B8C0CC"
+        android:strokeWidth="1.5" />
+
+    <!-- Subtle Warm Sparkles & Soft Neutral Nodes -->
     <path
         android:fillAlpha="0.88"
         android:fillColor="#FFFFFF"
-        android:pathData="M52,440 L55,447 L62,450 L55,453 L52,460 L49,453 L42,450 L49,447 Z" />
+        android:pathData="M78,162 L81.5,170.5 L90,174 L81.5,177.5 L78,186 L74.5,177.5 L66,174 L74.5,170.5 Z" />
+    <path
+        android:fillAlpha="0.72"
+        android:fillColor="#EC9353"
+        android:pathData="M310,278 L313,285 L320,288 L313,291 L310,298 L307,291 L300,288 L307,285 Z" />
     <path
         android:fillAlpha="0.82"
-        android:fillColor="#80FAFF"
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,440 L55,447 L62,450 L55,453 L52,460 L49,453 L42,450 L49,447 Z" />
+    <path
+        android:fillAlpha="0.58"
+        android:fillColor="#EFA066"
         android:pathData="M180,390m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
     <path
-        android:fillAlpha="0.85"
-        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.65"
+        android:fillColor="#9EA7B5"
         android:pathData="M248,144m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
 </vector>
