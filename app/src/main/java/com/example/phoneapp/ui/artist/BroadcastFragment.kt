@@ -29,6 +29,8 @@ class BroadcastFragment : Fragment() {
 
     companion object {
         private const val ARG_PREFILL_INVITE_CODE = "arg_prefill_invite_code"
+        private const val STATE_SELECTED_INVITE_CODE = "state_selected_invite_code"
+        private const val STATE_HAS_USER_SELECTION = "state_has_user_selection"
 
         fun newInstance(prefillInviteCode: String? = null): BroadcastFragment {
             return BroadcastFragment().apply {
@@ -58,6 +60,10 @@ class BroadcastFragment : Fragment() {
     private var pendingPrefillCode: String? = null
     private var unresolvedPrefillCode: String? = null
     private var hasPlaceholderEntry: Boolean = false
+    private var isSendingBroadcast: Boolean = false
+    private var hasSavedUserSelection: Boolean = false
+    private var hasInitializedSpinner: Boolean = false
+    private var inviteGroupsLoadFailed: Boolean = false
 
     private val globalOptionPosition: Int
         get() = if (hasPlaceholderEntry) 1 else 0
@@ -83,17 +89,25 @@ class BroadcastFragment : Fragment() {
         progressBar = view.findViewById(R.id.progressBar)
         tvStatus = view.findViewById(R.id.tvBroadcastStatus)
 
-        pendingPrefillCode = arguments?.getString(ARG_PREFILL_INVITE_CODE)?.trim()?.takeIf { it.isNotEmpty() }
+        hasSavedUserSelection = savedInstanceState?.getBoolean(STATE_HAS_USER_SELECTION, false) == true
+        val savedCode = savedInstanceState?.getString(STATE_SELECTED_INVITE_CODE)?.trim()?.takeIf { it.isNotEmpty() }
+        pendingPrefillCode = if (hasSavedUserSelection) {
+            savedCode
+        } else {
+            arguments?.getString(ARG_PREFILL_INVITE_CODE)?.trim()?.takeIf { it.isNotEmpty() }
+        }
         unresolvedPrefillCode = null
+        hasInitializedSpinner = false
+        inviteGroupsLoadFailed = false
         audienceLabels.clear()
         if (pendingPrefillCode != null) {
             hasPlaceholderEntry = true
             audienceLabels.add("Loading group $pendingPrefillCode...")
-            btnSend.isEnabled = false
         } else {
             hasPlaceholderEntry = false
             audienceLabels.add("All Subscribers (Global)")
         }
+        updateSendButtonState()
 
         audienceAdapter = ArrayAdapter(
             requireContext(),
@@ -112,6 +126,7 @@ class BroadcastFragment : Fragment() {
                 updateAudienceHint(0)
             }
         }
+        hasInitializedSpinner = true
         updateAudienceHint(0)
 
         btnSend.setOnClickListener { sendBroadcast() }
@@ -120,11 +135,21 @@ class BroadcastFragment : Fragment() {
         return view
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        val activeCode = pendingPrefillCode
+            ?: unresolvedPrefillCode?.takeIf { hasPlaceholderEntry && hasInitializedSpinner && spinnerTargetGroup.selectedItemPosition <= 0 }
+            ?: if (hasInitializedSpinner) selectedInviteGroup()?.code else null
+        outState.putBoolean(STATE_HAS_USER_SELECTION, true)
+        outState.putString(STATE_SELECTED_INVITE_CODE, activeCode)
+    }
+
     private fun loadInviteGroups() {
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val response = ApiClient.instance.getInviteCodes()
                 if (response.isSuccessful && response.body() != null) {
+                    inviteGroupsLoadFailed = false
                     inviteGroups.clear()
                     inviteGroups.addAll(response.body()!!)
 
@@ -150,7 +175,7 @@ class BroadcastFragment : Fragment() {
                         spinnerTargetGroup.setSelection(0)
                         updateAudienceHint(0)
                         tvStatus.text = "Target group $target was not found — select an audience before sending"
-                        btnSend.isEnabled = true
+                        updateSendButtonState()
                     } else {
                         hasPlaceholderEntry = false
                         pendingPrefillCode = null
@@ -167,7 +192,7 @@ class BroadcastFragment : Fragment() {
                         } else {
                             updateAudienceHint(spinnerTargetGroup.selectedItemPosition)
                         }
-                        btnSend.isEnabled = true
+                        updateSendButtonState()
                     }
                 } else {
                     handlePrefillLoadFailure()
@@ -181,7 +206,13 @@ class BroadcastFragment : Fragment() {
     }
 
     private fun handlePrefillLoadFailure() {
-        val target = pendingPrefillCode ?: return
+        val target = pendingPrefillCode
+        if (target == null) {
+            inviteGroupsLoadFailed = true
+            updateAudienceHint(spinnerTargetGroup.selectedItemPosition)
+            updateSendButtonState()
+            return
+        }
         pendingPrefillCode = null
         unresolvedPrefillCode = target
         hasPlaceholderEntry = true
@@ -192,7 +223,11 @@ class BroadcastFragment : Fragment() {
         spinnerTargetGroup.setSelection(0)
         updateAudienceHint(0)
         tvStatus.text = "Could not load invite group $target — select an audience before sending"
-        btnSend.isEnabled = true
+        updateSendButtonState()
+    }
+
+    private fun updateSendButtonState() {
+        btnSend.isEnabled = !isSendingBroadcast && pendingPrefillCode == null
     }
 
     private fun updateAudienceHint(position: Int) {
@@ -204,6 +239,10 @@ class BroadcastFragment : Fragment() {
         if (hasPlaceholderEntry && position <= 0) {
             tvTargetAudienceHint.text =
                 "Target group $unresolvedPrefillCode unavailable — select an audience to send"
+            return
+        }
+        if (inviteGroupsLoadFailed) {
+            tvTargetAudienceHint.text = "Could not load invite groups — only Global broadcast is available"
             return
         }
         val groupIdx = position - firstGroupPosition
@@ -258,7 +297,8 @@ class BroadcastFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 progressBar.visibility = View.VISIBLE
-                btnSend.isEnabled = false
+                isSendingBroadcast = true
+                updateSendButtonState()
                 val response = ApiClient.instance.broadcastNotification(
                     BroadcastRequest(
                         title = title,
@@ -293,7 +333,8 @@ class BroadcastFragment : Fragment() {
                 tvStatus.text = "Connection error — could not send broadcast"
             } finally {
                 progressBar.visibility = View.GONE
-                btnSend.isEnabled = true
+                isSendingBroadcast = false
+                updateSendButtonState()
             }
         }
     }

@@ -72,7 +72,9 @@ class FanDashboardActivity : AppCompatActivity() {
         }
 
         // Load notifications by default
-        loadFragment(NotificationsFragment())
+        if (savedInstanceState == null) {
+            loadFragment(NotificationsFragment())
+        }
 
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {

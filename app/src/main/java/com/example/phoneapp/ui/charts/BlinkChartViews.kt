@@ -16,9 +16,12 @@ import android.widget.ListView
 import androidx.core.content.ContextCompat
 import com.example.phoneapp.R
 import com.example.phoneapp.api.MonthlyActivityPoint
+import java.util.WeakHashMap
+import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.hypot
 import kotlin.math.max
+import kotlin.math.min
 
 private fun View.spToPx(sp: Float): Float =
     TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, resources.displayMetrics)
@@ -90,6 +93,8 @@ class BlinkMonthlyBarChartView @JvmOverloads constructor(
     }
     private val barRect = RectF()
     private val linePath = Path()
+    private var dotX = FloatArray(0)
+    private var dotY = FloatArray(0)
 
     fun setData(
         data: List<MonthlyActivityPoint>,
@@ -99,6 +104,10 @@ class BlinkMonthlyBarChartView @JvmOverloads constructor(
         points = data
         barLegendLabel = barLabel
         lineLegendLabel = lineLabel
+        if (dotX.size < data.size) {
+            dotX = FloatArray(data.size)
+            dotY = FloatArray(data.size)
+        }
         invalidate()
     }
 
@@ -150,49 +159,55 @@ class BlinkMonthlyBarChartView @JvmOverloads constructor(
         val maxBroadcasts = max(1, points.maxOf { it.broadcasts })
         val maxOpens = max(1, points.maxOf { it.opens })
         val slotWidth = chartWidth / points.size
-        val barWidth = (slotWidth * 0.44f).coerceIn(14f * density, 34f * density)
+        val maxAllowedBarWidth = min(34f * density, slotWidth * 0.8f)
+        val barWidth = (slotWidth * 0.44f).coerceIn(min(14f * density, maxAllowedBarWidth), maxAllowedBarWidth)
         val cornerRadius = 6f * density
-
-        val dotCoords = ArrayList<Pair<Float, Float>>(points.size)
+        val count = points.size
 
         points.forEachIndexed { index, pt ->
             val cx = padLeft + slotWidth * index + slotWidth / 2f
-            val barRatio = pt.broadcasts.toFloat() / maxBroadcasts.toFloat()
-            val barHeight = max(4f * density, chartHeight * 0.78f * barRatio)
+            val barRatio = (pt.broadcasts.toFloat() / maxBroadcasts.toFloat()).coerceIn(0f, 1f)
+            val barHeight = max(4f * density, chartHeight * 0.68f * barRatio)
             val barTop = chartBottom - barHeight
 
             barRect.set(cx - barWidth / 2f, barTop, cx + barWidth / 2f, chartBottom)
             val paintToUse = if (index == points.lastIndex) barTopHighlightPaint else barPaint
             canvas.drawRoundRect(barRect, cornerRadius, cornerRadius, paintToUse)
 
-            // Value above bar
+            // Trend line point (opens)
+            val openRatio = (pt.opens.toFloat() / maxOpens.toFloat()).coerceIn(0f, 1f)
+            val lineY = chartBottom - (chartHeight * 0.86f * openRatio)
+            dotX[index] = cx
+            dotY[index] = lineY
+
+            // Place value label above bar, avoiding collision with trend dot
+            var labelY = barTop - 5f * density
+            if (abs(labelY - lineY) < 12f * density) {
+                labelY = min(barTop, lineY) - 9f * density
+            }
+            labelY = max(chartTop + 2f * density, labelY)
             canvas.drawText(
                 pt.broadcasts.toString(),
                 cx,
-                barTop - 5f * density,
+                labelY,
                 valueTextPaint,
             )
 
             // Month label below bar
             canvas.drawText(pt.month, cx, h - 8f * density, axisTextPaint)
-
-            // Trend line point (opens)
-            val openRatio = pt.opens.toFloat() / maxOpens.toFloat()
-            val lineY = chartBottom - (chartHeight * 0.86f * openRatio)
-            dotCoords.add(cx to lineY)
         }
 
         // Draw trend line + nodes
-        if (dotCoords.size >= 2) {
+        if (count >= 2) {
             linePath.reset()
-            dotCoords.forEachIndexed { idx, (x, y) ->
-                if (idx == 0) linePath.moveTo(x, y) else linePath.lineTo(x, y)
+            for (idx in 0 until count) {
+                if (idx == 0) linePath.moveTo(dotX[idx], dotY[idx]) else linePath.lineTo(dotX[idx], dotY[idx])
             }
             canvas.drawPath(linePath, linePaint)
         }
-        dotCoords.forEach { (x, y) ->
-            canvas.drawCircle(x, y, 4.8f * density, dotStrokePaint)
-            canvas.drawCircle(x, y, 3.2f * density, dotFillPaint)
+        for (idx in 0 until count) {
+            canvas.drawCircle(dotX[idx], dotY[idx], 4.8f * density, dotStrokePaint)
+            canvas.drawCircle(dotX[idx], dotY[idx], 3.2f * density, dotFillPaint)
         }
     }
 }
@@ -220,7 +235,6 @@ class BlinkGroupBreakdownChartView @JvmOverloads constructor(
     var onRowClick: ((BarEntry) -> Unit)? = null
 
     private val density = resources.displayMetrics.density
-    private val rowHeight = 58f * density
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
     private var downX = 0f
     private var downY = 0f
@@ -260,6 +274,23 @@ class BlinkGroupBreakdownChartView @JvmOverloads constructor(
         textAlign = Paint.Align.CENTER
     }
     private val rect = RectF()
+    private val barHeightPx = 9f * density
+    private val titleBaselineOffset: Float
+    private val subBaselineOffset: Float
+    private val barTopOffset: Float
+    private val rowHeight: Float
+
+    init {
+        val topPad = 6f * density
+        val titleFm = titlePaint.fontMetrics
+        val subFm = subtitlePaint.fontMetrics
+        val titleH = titleFm.descent - titleFm.ascent
+        val subH = subFm.descent - subFm.ascent
+        titleBaselineOffset = topPad - titleFm.ascent
+        subBaselineOffset = topPad + titleH + 4f * density - subFm.ascent
+        barTopOffset = topPad + titleH + 4f * density + subH + 6f * density
+        rowHeight = max(58f * density, barTopOffset + barHeightPx + 10f * density)
+    }
 
     fun setEntries(items: List<BarEntry>) {
         entries = items
@@ -290,15 +321,15 @@ class BlinkGroupBreakdownChartView @JvmOverloads constructor(
 
         val padH = 4f * density
         val maxVal = max(1, entries.maxOf { it.value })
-        val barHeight = 9f * density
+        val barHeight = barHeightPx
         val radius = 5f * density
         val trackWidth = max(1f, w - padH * 2f)
 
         entries.forEachIndexed { index, entry ->
-            val top = index * rowHeight + 6f * density
-            val titleY = top + 14f * density
-            val subY = top + 30f * density
-            val barTop = top + 38f * density
+            val rowTop = index * rowHeight
+            val titleY = rowTop + titleBaselineOffset
+            val subY = rowTop + subBaselineOffset
+            val barTop = rowTop + barTopOffset
 
             // Right-aligned metric badge
             canvas.drawText(entry.badgeText, w - padH, titleY, badgePaint)
@@ -317,10 +348,13 @@ class BlinkGroupBreakdownChartView @JvmOverloads constructor(
             canvas.drawRoundRect(rect, radius, radius, trackPaint)
 
             // Progress bar fill
-            val ratio = (entry.value.toFloat() / maxVal.toFloat()).coerceIn(0f, 1f)
-            val fillWidth = max(barHeight, trackWidth * ratio)
-            rect.set(padH, barTop, padH + fillWidth, barTop + barHeight)
-            canvas.drawRoundRect(rect, radius, radius, if (index == 0) fillLeadPaint else fillPaint)
+            if (entry.value > 0) {
+                val ratio = (entry.value.toFloat() / maxVal.toFloat()).coerceIn(0f, 1f)
+                val fillWidth = max(barHeight, trackWidth * ratio).coerceAtMost(trackWidth)
+                rect.set(padH, barTop, padH + fillWidth, barTop + barHeight)
+                val isLeader = entry.value == maxVal
+                canvas.drawRoundRect(rect, radius, radius, if (isLeader) fillLeadPaint else fillPaint)
+            }
         }
     }
 
@@ -398,45 +432,45 @@ class BlinkGroupBreakdownChartView @JvmOverloads constructor(
  * Expands a [ListView] inside a [android.widget.ScrollView] so all rows render
  * cleanly without nested scroll clipping.
  */
+private val pendingExpandListeners = WeakHashMap<ListView, View.OnLayoutChangeListener>()
+
 fun expandListViewHeight(listView: ListView) {
     val adapter = listView.adapter ?: return
     val rawWidth = listView.width.takeIf { it > 0 } ?: listView.measuredWidth
     val availableWidth = rawWidth - listView.paddingLeft - listView.paddingRight
+    pendingExpandListeners.remove(listView)?.let(listView::removeOnLayoutChangeListener)
     if (availableWidth <= 0) {
-        listView.post {
-            val postedWidth = listView.width.takeIf { it > 0 } ?: listView.measuredWidth
-            if (postedWidth - listView.paddingLeft - listView.paddingRight > 0) {
-                expandListViewHeight(listView)
-            } else {
-                listView.addOnLayoutChangeListener(
-                    object : View.OnLayoutChangeListener {
-                        override fun onLayoutChange(
-                            v: View,
-                            left: Int,
-                            top: Int,
-                            right: Int,
-                            bottom: Int,
-                            oldLeft: Int,
-                            oldTop: Int,
-                            oldRight: Int,
-                            oldBottom: Int,
-                        ) {
-                            if (v.width - v.paddingLeft - v.paddingRight > 0) {
-                                v.removeOnLayoutChangeListener(this)
-                                expandListViewHeight(listView)
-                            }
-                        }
-                    },
-                )
+        val listener = object : View.OnLayoutChangeListener {
+            override fun onLayoutChange(
+                v: View,
+                left: Int,
+                top: Int,
+                right: Int,
+                bottom: Int,
+                oldLeft: Int,
+                oldTop: Int,
+                oldRight: Int,
+                oldBottom: Int,
+            ) {
+                if (v.width - v.paddingLeft - v.paddingRight > 0) {
+                    v.removeOnLayoutChangeListener(this)
+                    pendingExpandListeners.remove(listView)
+                    expandListViewHeight(listView)
+                }
             }
         }
+        pendingExpandListeners[listView] = listener
+        listView.addOnLayoutChangeListener(listener)
         return
     }
     val widthSpec = View.MeasureSpec.makeMeasureSpec(availableWidth, View.MeasureSpec.EXACTLY)
     val unspecified = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
     var totalHeight = listView.paddingTop + listView.paddingBottom
+    var convertView: View? = null
+    val canRecycle = adapter.viewTypeCount == 1
     for (i in 0 until adapter.count) {
-        val item = adapter.getView(i, null, listView)
+        val item = adapter.getView(i, if (canRecycle) convertView else null, listView)
+        if (canRecycle) convertView = item
         item.measure(widthSpec, unspecified)
         totalHeight += item.measuredHeight
     }

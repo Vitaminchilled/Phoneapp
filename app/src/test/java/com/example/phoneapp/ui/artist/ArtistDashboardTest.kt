@@ -280,7 +280,7 @@ class ArtistDashboardTest {
                     patchPayload = request.body.readUtf8()
                     MockResponse()
                         .setResponseCode(200)
-                        .setBody("""{"code":"VIP-BACKSTAGE","uses":12,"maxUses":25,"expiresAt":"2026-12-31","active":false,"groupName":"VIP Backstage"}""")
+                        .setBody("""{"code":"VIP-BACKSTAGE","uses":14,"maxUses":30,"expiresAt":"2027-01-15","active":false,"groupName":"VIP Backstage Gold","description":"Updated perk tier","activeEsp32Count":11,"broadcastsSent":7}""")
                 }
                 else -> MockResponse().setResponseCode(404)
             }
@@ -303,10 +303,14 @@ class ArtistDashboardTest {
         assertEquals("fan@mock.com", memberRow.findViewById<TextView>(R.id.tvMemberEmail).text.toString())
         assertTrue(memberRow.findViewById<TextView>(R.id.tvMemberDevice).text.toString().contains("AA:BB:CC:11:22:33"))
 
-        // Toggle Pause Code -> PATCH active=false
+        // Toggle Pause Code -> PATCH active=false & merges all returned metadata fields
         activity.findViewById<Button>(R.id.btnToggleGroupActive).performClick()
         awaitUntil { activity.findViewById<TextView>(R.id.tvGroupStatus).text.toString() == "Paused" }
         assertTrue(patchPayload.contains("\"active\":false"))
+        assertEquals("VIP Backstage Gold", activity.findViewById<TextView>(R.id.tvGroupName).text.toString())
+        assertTrue(activity.findViewById<TextView>(R.id.tvGroupKpiSummary).text.toString().contains("14 / 30"))
+        assertTrue(activity.findViewById<TextView>(R.id.tvGroupKpiSummary).text.toString().contains("Active ESP32s: 11"))
+        assertTrue(activity.findViewById<TextView>(R.id.tvGroupKpiSummary).text.toString().contains("Broadcasts Sent: 7"))
 
         // Broadcast to group -> finishes with RESULT_BROADCAST_GROUP + code
         activity.findViewById<Button>(R.id.btnBroadcastToGroup).performClick()
@@ -526,8 +530,48 @@ class ArtistDashboardTest {
             activity.findViewById<TextView>(R.id.tvGroupKpiSummary).text.toString().contains("Could not load details")
         }
         assertFalse(activity.findViewById<Button>(R.id.btnToggleGroupActive).isEnabled)
+        assertFalse(activity.findViewById<Button>(R.id.btnBroadcastToGroup).isEnabled)
         assertEquals(View.GONE, activity.findViewById<TextView>(R.id.tvGroupStatus).visibility)
         assertFalse(activity.findViewById<TextView>(R.id.tvGroupName).text.toString().contains("Loading group"))
+    }
+
+    @Test
+    fun broadcastFragment_nonPrefillLoadFailureShowsWarning_andRecreatePreservesAudience() {
+        var shouldFailGroups = true
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse = when (request.path) {
+                "/artist/invite-codes" -> if (shouldFailGroups) {
+                    MockResponse().setResponseCode(500)
+                } else {
+                    MockResponse().setResponseCode(200).setBody(
+                        """[{"code":"VIP-BACKSTAGE","uses":8,"maxUses":25,"expiresAt":"2026-12-31","active":true,"groupName":"VIP Backstage","activeEsp32Count":6}]""",
+                    )
+                }
+                else -> MockResponse().setResponseCode(404)
+            }
+        }
+
+        val controller = Robolectric.buildActivity(ArtistDashboardActivity::class.java).setup()
+        val activity = controller.get()
+        awaitUntil {
+            val hint = activity.findViewById<TextView?>(R.id.tvTargetAudienceHint)
+            hint != null && hint.text.toString().contains("Could not load invite groups")
+        }
+
+        // Now succeed and select VIP-BACKSTAGE, then recreate activity (config change)
+        shouldFailGroups = false
+        controller.recreate()
+        val recreated1 = controller.get()
+        val spinner1 = recreated1.findViewById<Spinner>(R.id.spinnerTargetGroup)
+        awaitUntil { spinner1.adapter.count == 2 }
+        spinner1.setSelection(1)
+        shadowOf(Looper.getMainLooper()).idle()
+
+        controller.recreate()
+        val recreated2 = controller.get()
+        val spinner2 = recreated2.findViewById<Spinner>(R.id.spinnerTargetGroup)
+        awaitUntil { spinner2.adapter.count == 2 && spinner2.selectedItemPosition == 1 }
+        assertEquals(1, spinner2.selectedItemPosition)
     }
 
     @Test

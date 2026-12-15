@@ -176,4 +176,105 @@ class BlinkChartViewsTest {
         // Total height = topPadding(8) + bottomPadding(12) + 2*120 + 1*divider(4) = 264
         assertEquals(264, listView.layoutParams.height)
     }
+
+    @Test
+    fun monthlyBarChart_drawsCleanlyWithNarrowDenseAndNegativeValues() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val chart = BlinkMonthlyBarChartView(context)
+        val densePoints = (1..24).map { i ->
+            com.example.phoneapp.api.MonthlyActivityPoint(
+                month = "M$i",
+                broadcasts = if (i == 1) -5 else i,
+                opens = if (i == 2) -10 else i * 10,
+                newFans = i,
+            )
+        }
+        chart.setData(densePoints)
+        chart.measure(
+            View.MeasureSpec.makeMeasureSpec(160, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(220, View.MeasureSpec.EXACTLY),
+        )
+        chart.layout(0, 0, chart.measuredWidth, chart.measuredHeight)
+
+        val bitmap = Bitmap.createBitmap(160, 220, Bitmap.Config.ARGB_8888)
+        chart.draw(Canvas(bitmap))
+        assertEquals(24, chart.getData().size)
+    }
+
+    @Test
+    fun breakdownChart_handlesZeroAndNegativeValues_withoutCrash() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val chart = BlinkGroupBreakdownChartView(context)
+        chart.setEntries(
+            listOf(
+                BlinkGroupBreakdownChartView.BarEntry("A", "Zero Group", "0 ESP32s", 0, "0 fans"),
+                BlinkGroupBreakdownChartView.BarEntry("B", "Negative Group", "0 ESP32s", -3, "0 fans"),
+                BlinkGroupBreakdownChartView.BarEntry("C", "Leader Group", "5 ESP32s", 12, "12 fans"),
+            ),
+        )
+        chart.measure(
+            View.MeasureSpec.makeMeasureSpec(360, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+        )
+        chart.layout(0, 0, chart.measuredWidth, chart.measuredHeight)
+
+        val bitmap = Bitmap.createBitmap(
+            chart.measuredWidth.coerceAtLeast(1),
+            chart.measuredHeight.coerceAtLeast(1),
+            Bitmap.Config.ARGB_8888,
+        )
+        chart.draw(Canvas(bitmap))
+        assertEquals(3, chart.getEntries().size)
+    }
+
+    @Test
+    fun expandListViewHeight_recyclesConvertView_andDeduplicatesPendingLayoutListeners() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+
+        fun runScenario(preLayoutExpandCalls: Int): Pair<Int, Int> {
+            val listView = ListView(context).apply {
+                layoutParams = ViewGroup.LayoutParams(300, ViewGroup.LayoutParams.WRAP_CONTENT)
+                dividerHeight = 0
+            }
+            var recycledCount = 0
+            var getViewCalls = 0
+            listView.adapter = object : BaseAdapter() {
+                override fun getCount(): Int = 4
+                override fun getItem(position: Int): Any = position
+                override fun getItemId(position: Int): Long = position.toLong()
+                override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                    getViewCalls += 1
+                    if (convertView != null) {
+                        recycledCount += 1
+                        return convertView
+                    }
+                    return object : View(context) {
+                        override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+                            setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), 50)
+                        }
+                    }
+                }
+            }
+
+            repeat(preLayoutExpandCalls) { expandListViewHeight(listView) }
+            assertEquals(0, getViewCalls)
+
+            listView.measure(
+                View.MeasureSpec.makeMeasureSpec(300, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(400, View.MeasureSpec.AT_MOST),
+            )
+            listView.layout(0, 0, 300, 400)
+            assertEquals(200, listView.layoutParams.height)
+            return getViewCalls to recycledCount
+        }
+
+        val (singleCallViews, singleRecycled) = runScenario(preLayoutExpandCalls = 1)
+        val (tripleCallViews, tripleRecycled) = runScenario(preLayoutExpandCalls = 3)
+
+        // Repeated pre-layout expandListViewHeight calls register only ONE deferred listener
+        assertEquals(singleCallViews, tripleCallViews)
+        assertEquals(singleRecycled, tripleRecycled)
+        // And expandListViewHeight recycles convertView across the 4 rows (at least 3 recycled views)
+        assertEquals(true, singleRecycled >= 3)
+    }
 }

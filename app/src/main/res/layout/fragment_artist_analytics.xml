@@ -112,7 +112,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Broadcast volume &amp; fan alert opens across the last 6 months"
+                android:text="Broadcast volume &amp; fan alert opens by month"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 

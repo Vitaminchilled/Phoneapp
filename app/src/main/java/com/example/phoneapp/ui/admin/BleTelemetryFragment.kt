@@ -23,10 +23,15 @@ import com.example.phoneapp.ui.charts.BlinkGroupBreakdownChartView
 import com.example.phoneapp.ui.charts.BlinkMonthlyBarChartView
 import com.example.phoneapp.ui.charts.expandListViewHeight
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 @SuppressLint("SetTextI18n")
 class BleTelemetryFragment : Fragment() {
+
+    companion object {
+        private const val STATE_SELECTED_ARTIST_ID = "state_selected_artist_id"
+    }
 
     private lateinit var tvSummary: TextView
     private lateinit var btnRefresh: Button
@@ -49,12 +54,16 @@ class BleTelemetryFragment : Fragment() {
     private lateinit var filterAdapter: ArrayAdapter<String>
     private var currentAnalytics: AdminPlatformAnalytics? = null
     private var selectedArtistId: Int? = null
+    private var loadJob: Job? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
+        if (savedInstanceState != null && savedInstanceState.containsKey(STATE_SELECTED_ARTIST_ID)) {
+            selectedArtistId = savedInstanceState.getInt(STATE_SELECTED_ARTIST_ID)
+        }
         val view = inflater.inflate(R.layout.fragment_ble_telemetry, container, false)
         tvSummary = view.findViewById(R.id.tvTelemetrySummary)
         btnRefresh = view.findViewById(R.id.btnRefreshTelemetry)
@@ -110,8 +119,14 @@ class BleTelemetryFragment : Fragment() {
         return view
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        selectedArtistId?.let { outState.putInt(STATE_SELECTED_ARTIST_ID, it) }
+    }
+
     private fun loadTelemetry() {
-        viewLifecycleOwner.lifecycleScope.launch {
+        loadJob?.cancel()
+        loadJob = viewLifecycleOwner.lifecycleScope.launch {
             try {
                 progressBar.visibility = View.VISIBLE
                 val response = ApiClient.instance.getBleTelemetry()
@@ -121,7 +136,7 @@ class BleTelemetryFragment : Fragment() {
                         "Active Nodes: ${data.activeNodes}  |  Blinking: ${data.blinkingNodes}  |  Solid On: ${data.solidOnNodes}\n" +
                         "Disconnects (24h): ${data.disconnectsLast24h}  |  Write Retries (24h): ${data.writeRetriesLast24h}"
                     eventItems.clear()
-                    data.recentEvents.forEach { ev ->
+                    data.recentEvents.orEmpty().forEach { ev ->
                         eventItems.add("${ev.eventType} — ${ev.macAddress}\n${ev.timestamp}")
                     }
                     adapter.notifyDataSetChanged()
@@ -150,7 +165,9 @@ class BleTelemetryFragment : Fragment() {
                 tvSummary.text = "Connection error — could not load telemetry"
                 context?.let { Toast.makeText(it, "Failed to load BLE telemetry", Toast.LENGTH_SHORT).show() }
             } finally {
-                progressBar.visibility = View.GONE
+                if (coroutineContext[Job] === loadJob) {
+                    progressBar.visibility = View.GONE
+                }
             }
         }
     }

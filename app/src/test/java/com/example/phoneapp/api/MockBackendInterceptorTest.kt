@@ -105,7 +105,7 @@ class MockBackendInterceptorTest {
         assertNull(clearedProfile.body()?.bluetoothName)
         val telemetryAfterUnpair = ApiClient.instance.getBleTelemetry().body()!!
         assertEquals(nodesBeforeUnpair - 1, telemetryAfterUnpair.activeNodes)
-        assertEquals("DEVICE_UNPAIRED", telemetryAfterUnpair.recentEvents.first().eventType)
+        assertEquals("DEVICE_UNPAIRED", telemetryAfterUnpair.recentEvents.orEmpty().first().eventType)
 
         // 8 & 9. GET fan/notifications & PUT fan/notifications/{id}/read
         val initialNotifs = ApiClient.instance.getNotifications().body()!!
@@ -156,7 +156,7 @@ class MockBackendInterceptorTest {
 
         val telemetryAfterBroadcast = ApiClient.instance.getBleTelemetry().body()!!
         assertEquals(solidBefore + 1, telemetryAfterBroadcast.solidOnNodes)
-        assertEquals("BROADCAST_SOLID_ON", telemetryAfterBroadcast.recentEvents.first().eventType)
+        assertEquals("BROADCAST_SOLID_ON", telemetryAfterBroadcast.recentEvents.orEmpty().first().eventType)
 
         // 14 & 15. POST & GET artist/invite-codes -> fan can redeem generated code
         val createdCode = ApiClient.instance.createInviteCode(CreateInviteCodeRequest(maxUses = 25)).body()!!
@@ -211,11 +211,12 @@ class MockBackendInterceptorTest {
         // 21. GET admin/telemetry/ble -> includes admin audit & moderation events
         val telemetry = ApiClient.instance.getBleTelemetry().body()!!
         assertTrue(telemetry.activeNodes > 0)
-        assertEquals(20, telemetry.recentEvents.size)
-        assertTrue(telemetry.recentEvents.any { it.eventType == "ARTIST_5_APPROVED" })
-        assertTrue(telemetry.recentEvents.any { it.eventType == "ARTIST_6_REVOKED" })
-        assertTrue(telemetry.recentEvents.any { it.eventType == "MOD_301_REMOVE" })
-        assertTrue(telemetry.recentEvents.any { it.eventType == "MOD_302_DISMISS" })
+        val recentEvents = telemetry.recentEvents.orEmpty()
+        assertEquals(20, recentEvents.size)
+        assertTrue(recentEvents.any { it.eventType == "ARTIST_5_APPROVED" })
+        assertTrue(recentEvents.any { it.eventType == "ARTIST_6_REVOKED" })
+        assertTrue(recentEvents.any { it.eventType == "MOD_301_REMOVE" })
+        assertTrue(recentEvents.any { it.eventType == "MOD_302_DISMISS" })
     }
 
     @Test
@@ -405,5 +406,49 @@ class MockBackendInterceptorTest {
         // Other subscribed artists' notifications remain visible
         assertTrue(notifsAfter.any { it.artistId == 4 })
         assertTrue(notifsAfter.any { it.artistId == 7 })
+    }
+
+    @Test
+    fun esp32UnpairAndUnsubscribe_syncsFanRosterAndInviteGroupCounts() = runTest {
+        val vipBefore = ApiClient.instance.getInviteGroupDetail("VIP-BACKSTAGE").body()!!
+        val vipEspBefore = vipBefore.activeEsp32Count
+        assertTrue(vipBefore.members.orEmpty().first { it.fanId == 1 }.hasEsp32Connected)
+
+        // Forget ESP32 -> syncs roster, member flag, and group activeEsp32Count
+        assertTrue(ApiClient.instance.forgetEsp32().isSuccessful)
+        val vipAfterUnpair = ApiClient.instance.getInviteGroupDetail("VIP-BACKSTAGE").body()!!
+        assertEquals(vipEspBefore - 1, vipAfterUnpair.activeEsp32Count)
+        assertFalse(vipAfterUnpair.members.orEmpty().first { it.fanId == 1 }.hasEsp32Connected)
+        assertFalse(ApiClient.instance.getArtistAnalytics().body()!!.fans.orEmpty().first { it.fanId == 1 }.hasEsp32Connected)
+
+        // Unsubscribing while unpaired must NOT decrement activeEsp32Count a second time,
+        // and must remove Alex Fan from DJ Nova's fanRoster
+        assertTrue(ApiClient.instance.unsubscribe(2).isSuccessful)
+        val vipAfterUnsub = ApiClient.instance.getInviteGroupDetail("VIP-BACKSTAGE").body()!!
+        assertEquals(vipEspBefore - 1, vipAfterUnsub.activeEsp32Count)
+        assertFalse(ApiClient.instance.getArtistAnalytics().body()!!.fans.orEmpty().any { it.fanId == 1 })
+
+        // Re-pair ESP32 and re-join VIP-BACKSTAGE -> restores Alex Fan to roster and increments activeEsp32Count
+        assertTrue(ApiClient.instance.updateEsp32(Esp32UpdateRequest("22:33:44:55:66:77", "RePaired_ESP32")).isSuccessful)
+        assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest("VIP-BACKSTAGE")).isSuccessful)
+        val vipAfterRejoin = ApiClient.instance.getInviteGroupDetail("VIP-BACKSTAGE").body()!!
+        assertEquals(vipEspBefore, vipAfterRejoin.activeEsp32Count)
+        assertTrue(vipAfterRejoin.members.orEmpty().any { it.fanId == 1 && it.hasEsp32Connected })
+        assertTrue(ApiClient.instance.getArtistAnalytics().body()!!.fans.orEmpty().any { it.fanId == 1 && it.hasEsp32Connected })
+    }
+
+    @Test
+    fun registerFan_syncsNova2026GroupMembershipAndUses() = runTest {
+        val novaBefore = ApiClient.instance.getInviteGroupDetail("NOVA-2026").body()!!
+        val usesBefore = novaBefore.uses
+
+        val regResp = ApiClient.instance.register(
+            RegisterRequest("Casey Beat", "casey@example.com", "secret123", "FAN"),
+        )
+        assertTrue(regResp.isSuccessful)
+
+        val novaAfter = ApiClient.instance.getInviteGroupDetail("NOVA-2026").body()!!
+        assertEquals(usesBefore + 1, novaAfter.uses)
+        assertTrue(novaAfter.members.orEmpty().any { it.displayName == "Casey Beat" && it.email == "casey@example.com" })
     }
 }

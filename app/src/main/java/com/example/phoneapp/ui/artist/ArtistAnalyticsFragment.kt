@@ -23,6 +23,7 @@ import com.example.phoneapp.ui.charts.BlinkGroupBreakdownChartView
 import com.example.phoneapp.ui.charts.BlinkMonthlyBarChartView
 import com.example.phoneapp.ui.charts.expandListViewHeight
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 @SuppressLint("SetTextI18n")
@@ -37,6 +38,7 @@ class ArtistAnalyticsFragment : Fragment() {
 
     private val fanItems = mutableListOf<String>()
     private lateinit var adapter: ArrayAdapter<String>
+    private var loadJob: Job? = null
 
     private val groupDetailLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
@@ -85,7 +87,8 @@ class ArtistAnalyticsFragment : Fragment() {
     }
 
     private fun loadAnalytics() {
-        viewLifecycleOwner.lifecycleScope.launch {
+        loadJob?.cancel()
+        loadJob = viewLifecycleOwner.lifecycleScope.launch {
             try {
                 progressBar.visibility = View.VISIBLE
                 val response = ApiClient.instance.getArtistAnalytics()
@@ -132,7 +135,9 @@ class ArtistAnalyticsFragment : Fragment() {
                 tvSummary.text = "Connection error — could not load analytics"
                 context?.let { Toast.makeText(it, "Failed to load analytics", Toast.LENGTH_SHORT).show() }
             } finally {
-                progressBar.visibility = View.GONE
+                if (coroutineContext[Job] === loadJob) {
+                    progressBar.visibility = View.GONE
+                }
             }
         }
     }

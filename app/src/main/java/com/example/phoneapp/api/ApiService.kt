@@ -284,6 +284,6 @@ data class BleTelemetrySummary(
     val writeRetriesLast24h: Int,
     val solidOnNodes: Int,
     val blinkingNodes: Int,
-    val recentEvents: List<BleTelemetryEvent> = emptyList(),
+    val recentEvents: List<BleTelemetryEvent>? = null,
     val platformAnalytics: AdminPlatformAnalytics? = null,
 )

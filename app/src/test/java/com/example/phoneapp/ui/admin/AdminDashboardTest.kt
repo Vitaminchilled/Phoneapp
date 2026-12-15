@@ -369,6 +369,68 @@ class AdminDashboardTest {
         assertEquals(0, activity.findViewById<BlinkGroupBreakdownChartView>(R.id.adminBreakdownChart).getEntries().size)
     }
 
+    @Test
+    fun bleTelemetryFragment_handlesOmittedRecentEvents_andPreservesArtistAcrossRecreate() {
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse = when (request.path) {
+                "/admin/artists/pending" -> MockResponse().setResponseCode(200).setBody("[]")
+                "/admin/telemetry/ble" -> MockResponse().setResponseCode(200).setBody(
+                    """{
+                        "activeNodes": 42,
+                        "disconnectsLast24h": 0,
+                        "writeRetriesLast24h": 0,
+                        "solidOnNodes": 5,
+                        "blinkingNodes": 7,
+                        "platformAnalytics": {
+                            "totalApprovedArtists": 1,
+                            "totalFans": 90,
+                            "totalBroadcasts": 12,
+                            "totalActiveEsp32s": 40,
+                            "globalOpenRatePercent": 85,
+                            "approvedArtists": [
+                                {
+                                    "artistId": 4,
+                                    "stageName": "Echo Pulse",
+                                    "email": "echo@example.com",
+                                    "totalSubscribers": 90,
+                                    "activeEsp32Devices": 40,
+                                    "broadcastsSent": 12,
+                                    "averageOpenRatePercent": 85,
+                                    "inviteGroupCount": 1
+                                }
+                            ]
+                        }
+                    }""",
+                )
+                else -> MockResponse().setResponseCode(404)
+            }
+        }
+
+        val controller = Robolectric.buildActivity(AdminDashboardActivity::class.java).setup()
+        val activity = controller.get()
+        activity.findViewById<BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.nav_admin_telemetry
+
+        awaitUntil {
+            val spinner = activity.findViewById<Spinner?>(R.id.spinnerAdminArtistFilter)
+            spinner != null && spinner.adapter.count == 2
+        }
+        assertEquals(0, activity.findViewById<ListView>(R.id.telemetryEventsListView).adapter.count)
+
+        val spinner = activity.findViewById<Spinner>(R.id.spinnerAdminArtistFilter)
+        spinner.setSelection(1)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertTrue(activity.findViewById<TextView>(R.id.tvAdminAnalyticsSummary).text.toString().contains("Echo Pulse"))
+
+        // Recreate activity -> selectedArtistId (4) is preserved via savedInstanceState
+        controller.recreate()
+        val recreated = controller.get()
+        awaitUntil {
+            val s = recreated.findViewById<Spinner?>(R.id.spinnerAdminArtistFilter)
+            s != null && s.adapter.count == 2 && s.selectedItemPosition == 1
+        }
+        assertTrue(recreated.findViewById<TextView>(R.id.tvAdminAnalyticsSummary).text.toString().contains("Echo Pulse"))
+    }
+
     private fun awaitUntil(timeoutMs: Long = 5_000L, condition: () -> Boolean) {
         val deadline = System.currentTimeMillis() + timeoutMs
         while (System.currentTimeMillis() < deadline) {

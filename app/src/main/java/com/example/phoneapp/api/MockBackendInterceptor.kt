@@ -796,6 +796,11 @@ object MockBackendInterceptor : Interceptor {
                     bluetoothName = req.bluetoothName,
                 )
                 if (wasUnpaired) activeNodesCount += 1
+                syncFanEsp32State(
+                    hasEsp32 = req.macAddress.isNotBlank(),
+                    macAddress = req.macAddress,
+                    bluetoothName = req.bluetoothName,
+                )
                 telemetryEvents.add(0, BleTelemetryEvent(req.macAddress, "DEVICE_PAIRED", "Just now"))
                 jsonResponse(request, 200, fanProfile)
             }
@@ -805,6 +810,7 @@ object MockBackendInterceptor : Interceptor {
                     activeNodesCount -= 1
                 }
                 fanProfile = fanProfile.copy(esp32MacAddress = null, bluetoothName = null)
+                syncFanEsp32State(hasEsp32 = false, macAddress = null, bluetoothName = null)
                 telemetryEvents.add(0, BleTelemetryEvent(oldMac, "DEVICE_UNPAIRED", "Just now"))
                 jsonResponse(request, 200, MessageResponse("ESP32 unpaired"))
             }
@@ -847,12 +853,14 @@ object MockBackendInterceptor : Interceptor {
                 artistCodes.forEach { code ->
                     val wasJoined = fanJoinedCodes.remove(code)
                     val members = inviteGroupMembers[code]
+                    val existingMember = members?.firstOrNull { it.fanId == fanProfile.fanId }
                     val removedMember = members?.removeAll { it.fanId == fanProfile.fanId } == true
                     val codeIdx = inviteCodes.indexOfFirst { it.code.equals(code, ignoreCase = true) }
                     if (codeIdx >= 0 && (wasJoined || removedMember)) {
                         val current = inviteCodes[codeIdx]
                         val updatedUses = (current.uses - 1).coerceAtLeast(0)
-                        val updatedEsp = if (!fanProfile.esp32MacAddress.isNullOrBlank()) {
+                        val memberHadEsp = existingMember?.hasEsp32Connected ?: !fanProfile.esp32MacAddress.isNullOrBlank()
+                        val updatedEsp = if (memberHadEsp) {
                             (current.activeEsp32Count - 1).coerceAtLeast(0)
                         } else {
                             current.activeEsp32Count
@@ -870,6 +878,9 @@ object MockBackendInterceptor : Interceptor {
                     }
                 }
                 subscriptions.removeAll { it.artistId == artistId }
+                if (artistId == 2) {
+                    fanRoster.removeAll { it.fanId == fanProfile.fanId }
+                }
                 jsonResponse(request, 200, MessageResponse("Unsubscribed"))
             }
 
@@ -881,9 +892,9 @@ object MockBackendInterceptor : Interceptor {
             method == "GET" && path == "/artist/invite-codes" ->
                 jsonResponse(request, 200, inviteCodes.toList())
             method == "GET" && path.matches(Regex("^/artist/invite-codes/[^/]+$")) ->
-                handleGetInviteGroupDetail(request, path.substringAfterLast("/"))
+                handleGetInviteGroupDetail(request, request.url.pathSegments.last())
             method == "PATCH" && path.matches(Regex("^/artist/invite-codes/[^/]+$")) ->
-                handleUpdateInviteCodeStatus(request, path.substringAfterLast("/"), bodyText)
+                handleUpdateInviteCodeStatus(request, request.url.pathSegments.last(), bodyText)
             method == "GET" && path == "/artist/analytics" ->
                 jsonResponse(request, 200, buildArtistAnalytics())
 
@@ -1200,9 +1211,65 @@ object MockBackendInterceptor : Interceptor {
                     inviteCode = "NOVA-2026",
                 ),
             )
+            val novaMembers = inviteGroupMembers.getOrPut("NOVA-2026") { mutableListOf() }
+            if (novaMembers.none { it.fanId == newAccount.userId }) {
+                novaMembers.add(
+                    0,
+                    InviteGroupMember(
+                        fanId = newAccount.userId,
+                        displayName = newAccount.username,
+                        email = newAccount.email,
+                        hasEsp32Connected = false,
+                        esp32Name = null,
+                        esp32MacAddress = null,
+                        joinedAt = "Just now",
+                        alertsOpened = 0,
+                        alertsReceived = 0,
+                        lastActiveAt = "Just now",
+                    ),
+                )
+            }
+            val novaIdx = inviteCodes.indexOfFirst { it.code.equals("NOVA-2026", ignoreCase = true) }
+            if (novaIdx >= 0) {
+                val current = inviteCodes[novaIdx]
+                inviteCodes[novaIdx] = current.copy(uses = current.uses + 1)
+            }
         }
         val token = "mock_${role.lowercase(Locale.US)}_token_${newAccount.userId}"
         return jsonResponse(request, 200, LoginResponse(token, newAccount.userId, role))
+    }
+
+    private fun syncFanEsp32State(hasEsp32: Boolean, macAddress: String?, bluetoothName: String?) {
+        for (i in fanRoster.indices) {
+            if (fanRoster[i].fanId == fanProfile.fanId) {
+                fanRoster[i] = fanRoster[i].copy(hasEsp32Connected = hasEsp32)
+            }
+        }
+        inviteGroupMembers.forEach { (code, members) ->
+            var delta = 0
+            for (i in members.indices) {
+                val m = members[i]
+                if (m.fanId == fanProfile.fanId) {
+                    if (m.hasEsp32Connected != hasEsp32) {
+                        delta += if (hasEsp32) 1 else -1
+                    }
+                    members[i] = m.copy(
+                        hasEsp32Connected = hasEsp32,
+                        esp32Name = bluetoothName,
+                        esp32MacAddress = macAddress,
+                    )
+                }
+            }
+            if (delta != 0) {
+                val codeIdx = inviteCodes.indexOfFirst { it.code.equals(code, ignoreCase = true) }
+                if (codeIdx >= 0) {
+                    val current = inviteCodes[codeIdx]
+                    inviteCodes[codeIdx] = current.copy(
+                        activeEsp32Count = (current.activeEsp32Count + delta).coerceAtLeast(0),
+                    )
+                }
+            }
+        }
     }
 
     private fun handleForgotPassword(request: Request, bodyText: String): Response {
@@ -1294,6 +1361,19 @@ object MockBackendInterceptor : Interceptor {
             subscriptions[existingSubIdx] = enrichedArtist
         } else {
             subscriptions.add(0, enrichedArtist)
+        }
+        if (matchedArtist.artistId == 2 && fanRoster.none { it.fanId == fanProfile.fanId }) {
+            fanRoster.add(
+                0,
+                FanRosterEntry(
+                    fanId = fanProfile.fanId,
+                    displayName = fanProfile.displayName,
+                    hasEsp32Connected = !fanProfile.esp32MacAddress.isNullOrBlank(),
+                    joinedAt = "Just now",
+                    groupName = matchedArtist.groupName,
+                    inviteCode = normalized,
+                ),
+            )
         }
         val groupLabel = enrichedArtist.groupName?.let { " ($it)" } ?: ""
         return jsonResponse(request, 200, MessageResponse("Joined ${enrichedArtist.stageName}$groupLabel"))

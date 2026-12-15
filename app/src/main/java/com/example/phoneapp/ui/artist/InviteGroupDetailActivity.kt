@@ -118,12 +118,14 @@ class InviteGroupDetailActivity : AppCompatActivity() {
         tvHeaderSubtitle.text = "Code $inviteCode"
         tvGroupStatus.visibility = View.GONE
         btnToggleActive.isEnabled = false
+        btnBroadcastToGroup.isEnabled = false
 
         btnCopyCode.setOnClickListener {
             UiAnimations.animatePulseTap(it)
+            val codeToCopy = currentDetail?.code ?: inviteCode
             val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-            clipboard?.setPrimaryClip(ClipData.newPlainText("Invite Code", inviteCode))
-            Toast.makeText(this, "Copied invite code: $inviteCode", Toast.LENGTH_SHORT).show()
+            clipboard?.setPrimaryClip(ClipData.newPlainText("Invite Code", codeToCopy))
+            Toast.makeText(this, "Copied invite code: $codeToCopy", Toast.LENGTH_SHORT).show()
         }
 
         btnToggleActive.setOnClickListener {
@@ -133,7 +135,8 @@ class InviteGroupDetailActivity : AppCompatActivity() {
 
         btnBroadcastToGroup.setOnClickListener {
             UiAnimations.animatePulseTap(it)
-            val resultIntent = Intent().putExtra(EXTRA_TARGET_INVITE_CODE, inviteCode)
+            val targetCode = currentDetail?.code ?: return@setOnClickListener
+            val resultIntent = Intent().putExtra(EXTRA_TARGET_INVITE_CODE, targetCode)
             setResult(RESULT_BROADCAST_GROUP, resultIntent)
             finish()
         }
@@ -153,6 +156,7 @@ class InviteGroupDetailActivity : AppCompatActivity() {
                     tvGroupName.text = "Group unavailable"
                     tvGroupStatus.visibility = View.GONE
                     btnToggleActive.isEnabled = false
+                    btnBroadcastToGroup.isEnabled = false
                     tvGroupKpiSummary.text = "Could not load details for $inviteCode"
                 }
             } catch (e: CancellationException) {
@@ -162,6 +166,7 @@ class InviteGroupDetailActivity : AppCompatActivity() {
                 tvGroupName.text = "Failed to load group"
                 tvGroupStatus.visibility = View.GONE
                 btnToggleActive.isEnabled = false
+                btnBroadcastToGroup.isEnabled = false
                 tvGroupKpiSummary.text = "Connection error — could not load group details"
                 Toast.makeText(this@InviteGroupDetailActivity, "Failed to load group details", Toast.LENGTH_SHORT).show()
             } finally {
@@ -178,15 +183,26 @@ class InviteGroupDetailActivity : AppCompatActivity() {
                 progressBar.visibility = View.VISIBLE
                 btnToggleActive.isEnabled = false
                 val response = ApiClient.instance.updateInviteCodeStatus(
-                    inviteCode,
+                    detail.code,
                     UpdateInviteCodeStatusRequest(active = desiredActive),
                 )
                 if (response.isSuccessful && response.body() != null) {
-                    val updated = detail.copy(active = response.body()!!.active)
+                    val body = response.body()!!
+                    val updated = detail.copy(
+                        code = body.code,
+                        groupName = body.groupName ?: detail.groupName,
+                        description = body.description ?: detail.description,
+                        uses = body.uses,
+                        maxUses = body.maxUses,
+                        expiresAt = body.expiresAt,
+                        active = body.active,
+                        activeEsp32Count = body.activeEsp32Count,
+                        broadcastsSent = body.broadcastsSent,
+                    )
                     bindDetail(updated)
                     setResult(RESULT_OK)
                     val label = if (updated.active) "activated" else "paused"
-                    Toast.makeText(this@InviteGroupDetailActivity, "$inviteCode $label", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@InviteGroupDetailActivity, "${updated.code} $label", Toast.LENGTH_SHORT).show()
                 } else {
                     Toast.makeText(this@InviteGroupDetailActivity, "Could not update status", Toast.LENGTH_SHORT).show()
                 }
@@ -210,6 +226,7 @@ class InviteGroupDetailActivity : AppCompatActivity() {
         tvHeaderSubtitle.text = "${detail.groupName} • ${detail.code}"
         tvGroupStatus.visibility = View.VISIBLE
         btnToggleActive.isEnabled = true
+        btnBroadcastToGroup.isEnabled = true
 
         if (detail.active) {
             tvGroupStatus.text = "Active"

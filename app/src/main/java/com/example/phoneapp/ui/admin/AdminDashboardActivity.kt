@@ -54,7 +54,9 @@ class AdminDashboardActivity : AppCompatActivity() {
         }
 
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
-        loadFragment(ArtistVerificationFragment())
+        if (savedInstanceState == null) {
+            loadFragment(ArtistVerificationFragment())
+        }
 
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
