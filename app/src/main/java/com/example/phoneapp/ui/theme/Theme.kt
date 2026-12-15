@@ -9,8 +9,25 @@ import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
     primary = LightOrangeSoft,
-    secondary = LightGreyContainer,
-    tertiary = LightOrangePrimary,
+    onPrimary = DarkOrangeOnPrimary,
+    primaryContainer = DarkOrangeContainer,
+    onPrimaryContainer = LightOrangeContainer,
+    secondary = DarkSlateSecondary,
+    onSecondary = DarkSlateOnSecondary,
+    secondaryContainer = DarkSlateContainer,
+    onSecondaryContainer = DarkTextPrimary,
+    tertiary = LightOrangeAccent,
+    onTertiary = DarkOrangeOnPrimary,
+    background = DarkSurfaceBackground,
+    onBackground = DarkTextPrimary,
+    surface = DarkSurfaceCard,
+    onSurface = DarkTextPrimary,
+    onSurfaceVariant = DarkTextSecondary,
+    outline = DarkOutline,
+    error = DarkError,
+    onError = DarkOnError,
+    errorContainer = DarkErrorContainer,
+    onErrorContainer = ErrorContainerLight,
 )
 
 private val LightColorScheme = lightColorScheme(
@@ -18,15 +35,22 @@ private val LightColorScheme = lightColorScheme(
     onPrimary = Color.White,
     primaryContainer = LightOrangeContainer,
     onPrimaryContainer = LightOrangeDark,
-    secondary = LightOrangeSoft,
+    secondary = LightOrangeAccent,
     onSecondary = SlateTextPrimary,
     secondaryContainer = LightGreyContainer,
     onSecondaryContainer = SlateTextPrimary,
+    tertiary = LightOrangePulse,
+    onTertiary = Color.White,
     background = LightGreySurface,
-    surface = Color.White,
     onBackground = SlateTextPrimary,
+    surface = Color.White,
     onSurface = SlateTextPrimary,
     onSurfaceVariant = SlateTextSecondary,
+    outline = LightGreyStroke,
+    error = ErrorRed,
+    onError = Color.White,
+    errorContainer = ErrorContainerLight,
+    onErrorContainer = ErrorRed,
 )
 
 @Composable

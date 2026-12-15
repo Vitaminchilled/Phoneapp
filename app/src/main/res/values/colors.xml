@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Blink Balanced Light Orange & Light Grey Brand Palette -->
-    <color name="brand_primary">#E68443</color>
-    <color name="brand_primary_dark">#B85E25</color>
-    <color name="brand_primary_deep">#9E5426</color>
-    <color name="brand_primary_mid">#EE9658</color>
+    <color name="brand_primary">#B85A1F</color>
+    <color name="brand_primary_dark">#9A4714</color>
+    <color name="brand_status_bar">#8F4314</color>
+    <color name="brand_primary_mid">#D47438</color>
     <color name="brand_primary_light">#F6B685</color>
     <color name="brand_primary_container">#FCE9DA</color>
 
     <color name="brand_accent">#F5A66D</color>
-    <color name="brand_accent_dark">#7A828E</color>
+    <color name="brand_accent_dark">#5A626E</color>
     <color name="brand_accent_container">#ECEFF3</color>
 
-    <color name="brand_pulse">#EA7D35</color>
+    <color name="brand_pulse">#D86B27</color>
     <color name="brand_pulse_container">#FFF2E8</color>
 
     <!-- Light Grey Surfaces & Balanced Slate Neutrals -->
@@ -23,7 +23,7 @@
     <color name="text_primary">#2B2F38</color>
     <color name="text_secondary">#69707D</color>
     <color name="text_on_brand">#FFFFFF</color>
-    <color name="text_on_brand_muted">#FFF3E8</color>
+    <color name="text_on_brand_muted">#FFF8F2</color>
     <color name="white_translucent">#38FFFFFF</color>
     <color name="white_card_frosted">#F7FFFFFF</color>
 

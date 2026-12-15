@@ -16,6 +16,9 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class ArtistDashboardActivity : AppCompatActivity() {
 
+    private lateinit var bottomNav: BottomNavigationView
+    private var pendingBroadcastInviteCode: String? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_artist_dashboard)
@@ -53,16 +56,31 @@ class ArtistDashboardActivity : AppCompatActivity() {
             finish()
         }
 
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
-        loadFragment(BroadcastFragment())
+        bottomNav = findViewById(R.id.bottomNavigation)
+        if (savedInstanceState == null) {
+            loadFragment(BroadcastFragment.newInstance())
+        }
 
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.nav_artist_broadcast -> loadFragment(BroadcastFragment())
+                R.id.nav_artist_broadcast -> {
+                    val code = pendingBroadcastInviteCode
+                    pendingBroadcastInviteCode = null
+                    loadFragment(BroadcastFragment.newInstance(code))
+                }
                 R.id.nav_artist_invites -> loadFragment(InviteCodesFragment())
                 R.id.nav_artist_analytics -> loadFragment(ArtistAnalyticsFragment())
             }
             true
+        }
+    }
+
+    fun openBroadcastForGroup(inviteCode: String) {
+        if (bottomNav.selectedItemId == R.id.nav_artist_broadcast) {
+            loadFragment(BroadcastFragment.newInstance(inviteCode))
+        } else {
+            pendingBroadcastInviteCode = inviteCode
+            bottomNav.selectedItemId = R.id.nav_artist_broadcast
         }
     }
 

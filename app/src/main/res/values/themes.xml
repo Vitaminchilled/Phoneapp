@@ -14,7 +14,7 @@
         <item name="colorSurface">@color/card_bg</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
-        <item name="android:statusBarColor">#C96E34</item>
+        <item name="android:statusBarColor">@color/brand_status_bar</item>
     </style>
 
     <style name="BlinkInputEditText">

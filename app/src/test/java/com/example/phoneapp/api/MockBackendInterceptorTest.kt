@@ -62,7 +62,7 @@ class MockBackendInterceptorTest {
             RegisterRequest("Taylor Wave", "taylor@example.com", "fanpass123", "FAN"),
         )
         assertTrue(fanRegResp.isSuccessful)
-        val rosterAfterFanReg = ApiClient.instance.getArtistAnalytics().body()!!.fans
+        val rosterAfterFanReg = ApiClient.instance.getArtistAnalytics().body()!!.fans.orEmpty()
         assertTrue(rosterAfterFanReg.any { it.displayName == "Taylor Wave" })
 
         // 3. POST auth/forgot-password
@@ -109,7 +109,7 @@ class MockBackendInterceptorTest {
 
         // 8 & 9. GET fan/notifications & PUT fan/notifications/{id}/read
         val initialNotifs = ApiClient.instance.getNotifications().body()!!
-        assertEquals(6, initialNotifs.size)
+        assertEquals(12, initialNotifs.size)
         assertFalse(initialNotifs.first { it.notificationId == 101 }.readStatus)
 
         assertTrue(ApiClient.instance.markAsRead(101).isSuccessful)
@@ -118,18 +118,18 @@ class MockBackendInterceptorTest {
 
         // 10, 11, 12. GET fan/subscriptions, POST join (multiple demo codes), DELETE unsubscribe
         val initialSubs = ApiClient.instance.getSubscriptions().body()!!
-        assertEquals(3, initialSubs.size)
+        assertEquals(5, initialSubs.size)
 
         assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest("SOLAR-2026")).isSuccessful)
         assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest("KAI-LIVE")).isSuccessful)
         val afterJoin = ApiClient.instance.getSubscriptions().body()!!
-        assertEquals(5, afterJoin.size)
+        assertEquals(7, afterJoin.size)
         assertTrue(afterJoin.any { it.stageName == "Solaris Live" })
         assertTrue(afterJoin.any { it.stageName == "Kai Horizon" })
 
         assertTrue(ApiClient.instance.unsubscribe(5).isSuccessful)
         val afterUnsub = ApiClient.instance.getSubscriptions().body()!!
-        assertEquals(4, afterUnsub.size)
+        assertEquals(6, afterUnsub.size)
         assertFalse(afterUnsub.any { it.artistId == 5 })
     }
 
@@ -164,7 +164,7 @@ class MockBackendInterceptorTest {
         assertEquals(25, createdCode.maxUses)
 
         val allCodes = ApiClient.instance.getInviteCodes().body()!!
-        assertEquals(5, allCodes.size)
+        assertEquals(9, allCodes.size)
         assertTrue(allCodes.any { it.code == createdCode.code })
 
         assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest(createdCode.code)).isSuccessful)
@@ -173,16 +173,16 @@ class MockBackendInterceptorTest {
 
         // 16. GET artist/analytics
         val analytics = ApiClient.instance.getArtistAnalytics().body()!!
-        assertEquals(20, analytics.broadcastsSent) // 19 initial + 1 broadcast
-        assertEquals(8, analytics.fans.size)
-        assertTrue(analytics.totalSubscribers >= 148)
+        assertEquals(61, analytics.broadcastsSent) // 60 initial + 1 broadcast
+        assertEquals(20, analytics.fans.orEmpty().size)
+        assertTrue(analytics.totalSubscribers >= 160)
     }
 
     @Test
     fun adminEndpoints_verificationModerationAndBleTelemetry_persistMutations() = runTest {
         // 17 & 18. GET admin/artists/pending & PATCH admin/artists/{id}/verify
         val queue = ApiClient.instance.getArtistVerificationQueue().body()!!
-        assertEquals(6, queue.size)
+        assertEquals(12, queue.size)
         assertTrue(queue.any { it.artistId == 5 && it.status == "PENDING" })
         assertTrue(queue.any { it.artistId == 6 && it.status == "PENDING" })
 
@@ -200,18 +200,18 @@ class MockBackendInterceptorTest {
 
         // 19 & 20. GET admin/moderation & POST admin/moderation/{id}/action
         val modItems = ApiClient.instance.getModerationQueue().body()!!
-        assertEquals(4, modItems.size)
+        assertEquals(9, modItems.size)
 
         assertTrue(ApiClient.instance.submitModerationAction(301, ModerationActionRequest("REMOVE")).isSuccessful)
         assertTrue(ApiClient.instance.submitModerationAction(302, ModerationActionRequest("DISMISS")).isSuccessful)
         val remainingMod = ApiClient.instance.getModerationQueue().body()!!
-        assertEquals(2, remainingMod.size)
+        assertEquals(7, remainingMod.size)
         assertFalse(remainingMod.any { it.itemId == 301 || it.itemId == 302 })
 
         // 21. GET admin/telemetry/ble -> includes admin audit & moderation events
         val telemetry = ApiClient.instance.getBleTelemetry().body()!!
         assertTrue(telemetry.activeNodes > 0)
-        assertTrue(telemetry.recentEvents.size >= 10)
+        assertEquals(20, telemetry.recentEvents.size)
         assertTrue(telemetry.recentEvents.any { it.eventType == "ARTIST_5_APPROVED" })
         assertTrue(telemetry.recentEvents.any { it.eventType == "ARTIST_6_REVOKED" })
         assertTrue(telemetry.recentEvents.any { it.eventType == "MOD_301_REMOVE" })
@@ -225,5 +225,185 @@ class MockBackendInterceptorTest {
 
         ApiClient.updateBaseUrl("https://abc123.execute-api.us-east-1.amazonaws.com/prod/")
         assertFalse(ApiClient.isUsingMockBackend())
+    }
+
+    @Test
+    fun inviteGroups_targetedBroadcasts_andAdminPlatformAnalytics_workEndToEnd() = runTest {
+        // 1. Create named invite group
+        val created = ApiClient.instance.createInviteCode(
+            CreateInviteCodeRequest(
+                maxUses = 15,
+                groupName = "Backstage Pass",
+                description = "Exclusive venue access",
+            ),
+        ).body()!!
+        assertEquals("Backstage Pass", created.groupName)
+        assertEquals("Exclusive venue access", created.description)
+
+        // 2. Inspect seeded VIP-BACKSTAGE group details & members
+        val vipDetail = ApiClient.instance.getInviteGroupDetail("VIP-BACKSTAGE").body()!!
+        assertEquals("VIP Backstage", vipDetail.groupName)
+        assertTrue(vipDetail.members.orEmpty().size >= 6)
+        assertEquals(8, vipDetail.monthlyActivity.orEmpty().size)
+        assertTrue(vipDetail.members.orEmpty().any { it.displayName == "Alex Fan" && it.hasEsp32Connected })
+
+        // 3. Pause a group -> fan cannot join while paused, succeeds after resume
+        val paused = ApiClient.instance.updateInviteCodeStatus(
+            created.code,
+            UpdateInviteCodeStatusRequest(active = false),
+        ).body()!!
+        assertFalse(paused.active)
+        val blockedJoin = ApiClient.instance.joinWithInviteCode(InviteCodeRequest(created.code))
+        assertEquals(400, blockedJoin.code())
+
+        val resumed = ApiClient.instance.updateInviteCodeStatus(
+            created.code,
+            UpdateInviteCodeStatusRequest(active = true),
+        ).body()!!
+        assertTrue(resumed.active)
+
+        // 4. Targeted broadcast to SYNTH-CREW (fan not yet a member -> filtered out until joined)
+        val targetedResp = ApiClient.instance.broadcastNotification(
+            BroadcastRequest(
+                title = "Modular Patch Session",
+                message = "Only for Synth Crew",
+                linkUrl = null,
+                linkLabel = null,
+                ledMode = "BLINK",
+                targetInviteCode = "SYNTH-CREW",
+            ),
+        )
+        assertTrue(targetedResp.isSuccessful)
+        assertEquals("SYNTH-CREW", targetedResp.body()?.targetInviteCode)
+        assertEquals("Modular Synth Crew", targetedResp.body()?.targetGroupName)
+
+        val notifsBeforeJoin = ApiClient.instance.getNotifications().body()!!
+        assertFalse(notifsBeforeJoin.any { it.title == "Modular Patch Session" })
+
+        // Fan joins SYNTH-CREW -> becomes member and receives both newly sent and pre-seeded group alerts
+        assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest("SYNTH-CREW")).isSuccessful)
+        val notifsAfterJoin = ApiClient.instance.getNotifications().body()!!
+        assertTrue(notifsAfterJoin.any { it.title == "Modular Patch Session" && it.groupName == "Modular Synth Crew" })
+        assertTrue(notifsAfterJoin.any { it.title == "Eurorack Patch Notes + WAV Stems" })
+
+        val synthDetail = ApiClient.instance.getInviteGroupDetail("SYNTH-CREW").body()!!
+        assertTrue(synthDetail.members.orEmpty().any { it.displayName == "Alex Fan" })
+
+        val subs = ApiClient.instance.getSubscriptions().body()!!
+        assertTrue(subs.any { it.stageName == "DJ Nova" && it.inviteCode == "SYNTH-CREW" && it.groupName == "Modular Synth Crew" })
+
+        // 5. Artist analytics includes 8-month history & all invite groups
+        val artistAnalytics = ApiClient.instance.getArtistAnalytics().body()!!
+        assertEquals(8, artistAnalytics.monthlyActivity.orEmpty().size)
+        assertTrue(artistAnalytics.groupActivity.orEmpty().any { it.code == "VIP-BACKSTAGE" })
+        assertTrue(artistAnalytics.groupActivity.orEmpty().any { it.code == "STUDIO-BETA" })
+        assertTrue(artistAnalytics.groupActivity.orEmpty().any { it.code == created.code })
+
+        // 6. Admin analytics includes 5 pre-approved artists and dynamically updates on approve/revoke
+        val adminBefore = ApiClient.instance.getAdminAnalytics().body()!!
+        assertEquals(5, adminBefore.totalApprovedArtists)
+        assertEquals(8, adminBefore.globalMonthlyActivity.orEmpty().size)
+        assertTrue(adminBefore.approvedArtists.orEmpty().any { it.stageName == "DJ Nova" })
+        assertTrue(adminBefore.approvedArtists.orEmpty().any { it.stageName == "Echo Pulse" })
+        assertTrue(adminBefore.approvedArtists.orEmpty().any { it.stageName == "Velvet Circuit" })
+        assertTrue(adminBefore.approvedArtists.orEmpty().any { it.stageName == "Prism Echo" })
+        assertFalse(adminBefore.approvedArtists.orEmpty().any { it.stageName == "Solaris Live" })
+
+        assertTrue(ApiClient.instance.verifyArtist(5, VerifyArtistRequest(approved = true)).isSuccessful)
+        val adminAfter = ApiClient.instance.getAdminAnalytics().body()!!
+        assertEquals(adminBefore.totalApprovedArtists + 1, adminAfter.totalApprovedArtists)
+        assertTrue(adminAfter.approvedArtists.orEmpty().any { it.stageName == "Solaris Live" })
+
+        val telemetryWithAnalytics = ApiClient.instance.getBleTelemetry().body()!!
+        assertNotNull(telemetryWithAnalytics.platformAnalytics)
+        assertEquals(adminAfter.totalApprovedArtists, telemetryWithAnalytics.platformAnalytics?.totalApprovedArtists)
+    }
+
+    @Test
+    fun expandedMockDataset_exposesPausedFullAndUnlockableGroupFlows() = runTest {
+        // 1. Pre-paused group STUDIO-BETA rejects joins until resumed
+        val pausedDetail = ApiClient.instance.getInviteGroupDetail("STUDIO-BETA").body()!!
+        assertFalse(pausedDetail.active)
+        assertEquals(400, ApiClient.instance.joinWithInviteCode(InviteCodeRequest("STUDIO-BETA")).code())
+
+        assertTrue(
+            ApiClient.instance.updateInviteCodeStatus("STUDIO-BETA", UpdateInviteCodeStatusRequest(active = true)).isSuccessful,
+        )
+        assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest("STUDIO-BETA")).isSuccessful)
+
+        // 2. Sold-out group VINYL-VAULT (10/10) rejects non-members
+        val fullDetail = ApiClient.instance.getInviteGroupDetail("VINYL-VAULT").body()!!
+        assertEquals(fullDetail.maxUses, fullDetail.uses)
+        assertEquals(400, ApiClient.instance.joinWithInviteCode(InviteCodeRequest("VINYL-VAULT")).code())
+
+        // 3. Redeeming BLINK-EARLY and SOLAR-2026 unlocks hidden group-targeted alerts
+        val beforeUnlock = ApiClient.instance.getNotifications().body()!!
+        assertFalse(beforeUnlock.any { it.inviteCode == "BLINK-EARLY" })
+        assertFalse(beforeUnlock.any { it.inviteCode == "SOLAR-2026" })
+
+        assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest("BLINK-EARLY")).isSuccessful)
+        assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest("SOLAR-2026")).isSuccessful)
+
+        val afterUnlock = ApiClient.instance.getNotifications().body()!!
+        assertTrue(afterUnlock.any { it.inviteCode == "BLINK-EARLY" && it.title.contains("Presale") })
+        assertTrue(afterUnlock.any { it.inviteCode == "SOLAR-2026" && it.artistName == "Solaris Live" })
+
+        // 4. Revoking an existing approved artist removes them from Admin Platform Analytics
+        assertTrue(ApiClient.instance.verifyArtist(4, VerifyArtistRequest(approved = false)).isSuccessful)
+        val analyticsAfterRevoke = ApiClient.instance.getAdminAnalytics().body()!!
+        assertFalse(analyticsAfterRevoke.approvedArtists.orEmpty().any { it.artistId == 4 })
+    }
+
+    @Test
+    fun joinWithInviteCode_duplicateJoin_doesNotIncrementUsesOrMemberCounts() = runTest {
+        // Pre-seeded code where Alex Fan is already a member
+        val beforeVip = ApiClient.instance.getInviteCodes().body()!!.first { it.code == "VIP-BACKSTAGE" }
+        assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest("VIP-BACKSTAGE")).isSuccessful)
+        val afterVip = ApiClient.instance.getInviteCodes().body()!!.first { it.code == "VIP-BACKSTAGE" }
+        assertEquals(beforeVip.uses, afterVip.uses)
+        assertEquals(beforeVip.activeEsp32Count, afterVip.activeEsp32Count)
+        val vipSub = ApiClient.instance.getSubscriptions().body()!!.first { it.artistId == 2 }
+        assertEquals(beforeVip.uses, vipSub.groupMemberCount)
+
+        // Newly created code with maxUses = 1: second join by same fan stays idempotent
+        val created = ApiClient.instance.createInviteCode(
+            CreateInviteCodeRequest(maxUses = 1, groupName = "Solo Seat"),
+        ).body()!!
+        assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest(created.code)).isSuccessful)
+        assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest(created.code)).isSuccessful)
+        val afterDoubleJoin = ApiClient.instance.getInviteCodes().body()!!.first { it.code == created.code }
+        assertEquals(1, afterDoubleJoin.uses)
+        assertEquals(1, afterDoubleJoin.activeEsp32Count)
+
+        // External artist code: second join does not double-increment groupMemberCount
+        assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest("SOLAR-2026")).isSuccessful)
+        val solarAfterFirst = ApiClient.instance.getSubscriptions().body()!!.first { it.artistId == 5 }
+        assertTrue(ApiClient.instance.joinWithInviteCode(InviteCodeRequest("SOLAR-2026")).isSuccessful)
+        val solarAfterSecond = ApiClient.instance.getSubscriptions().body()!!.first { it.artistId == 5 }
+        assertEquals(solarAfterFirst.groupMemberCount, solarAfterSecond.groupMemberCount)
+    }
+
+    @Test
+    fun unsubscribe_removesAllArtistGroupMemberships_andFiltersGlobalAndGroupNotifications() = runTest {
+        // Before unsubscribe, fan is in both NOVA-2026 and VIP-BACKSTAGE and receives DJ Nova alerts
+        val notifsBefore = ApiClient.instance.getNotifications().body()!!
+        assertTrue(notifsBefore.any { it.artistId == 2 && it.inviteCode == null })
+        assertTrue(notifsBefore.any { it.artistId == 2 && it.inviteCode == "VIP-BACKSTAGE" })
+        assertTrue(notifsBefore.any { it.artistId == 2 && it.inviteCode == "NOVA-2026" })
+
+        assertTrue(ApiClient.instance.unsubscribe(2).isSuccessful)
+
+        // Fan removed from all DJ Nova invite groups
+        val novaMembers = ApiClient.instance.getInviteGroupDetail("NOVA-2026").body()!!.members.orEmpty()
+        val vipMembers = ApiClient.instance.getInviteGroupDetail("VIP-BACKSTAGE").body()!!.members.orEmpty()
+        assertFalse(novaMembers.any { it.fanId == 1 })
+        assertFalse(vipMembers.any { it.fanId == 1 })
+
+        // Both global and group-targeted DJ Nova notifications are filtered out
+        val notifsAfter = ApiClient.instance.getNotifications().body()!!
+        assertFalse(notifsAfter.any { it.artistId == 2 })
+        // Other subscribed artists' notifications remain visible
+        assertTrue(notifsAfter.any { it.artistId == 4 })
+        assertTrue(notifsAfter.any { it.artistId == 7 })
     }
 }

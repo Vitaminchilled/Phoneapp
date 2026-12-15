@@ -352,6 +352,90 @@ class FanDashboardAndFragmentsTest {
         assertEquals("Cancel", dialog.getButton(AlertDialog.BUTTON_NEGATIVE).text.toString())
     }
 
+    @Test
+    fun fanViews_displayArtistGroupBadgesAndMembershipDetails() {
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse = when (request.path) {
+                "/fan/notifications" -> MockResponse()
+                    .setResponseCode(200)
+                    .setBody(
+                        """[
+                            {
+                              "notificationId": 201,
+                              "artistId": 2,
+                              "title": "VIP Soundcheck",
+                              "message": "Doors open early",
+                              "createdAt": "2 mins ago",
+                              "readStatus": false,
+                              "delivered": true,
+                              "artistName": "DJ Nova",
+                              "groupName": "VIP Backstage",
+                              "inviteCode": "VIP-BACKSTAGE"
+                            },
+                            {
+                              "notificationId": 202,
+                              "artistId": 2,
+                              "title": "Global Tour Drop",
+                              "message": "Tickets live",
+                              "createdAt": "1 hr ago",
+                              "readStatus": true,
+                              "delivered": true,
+                              "artistName": "DJ Nova"
+                            }
+                        ]""",
+                    )
+                "/fan/profile" -> MockResponse()
+                    .setResponseCode(200)
+                    .setBody("""{"fanId":1,"displayName":"Alex Fan","esp32MacAddress":null,"bluetoothName":null}""")
+                "/fan/subscriptions" -> MockResponse()
+                    .setResponseCode(200)
+                    .setBody(
+                        """[{
+                            "artistId": 2,
+                            "stageName": "DJ Nova",
+                            "bio": "Synthwave sets",
+                            "profilePicture": null,
+                            "subscribedAt": "2026-09-18",
+                            "inviteCode": "VIP-BACKSTAGE",
+                            "groupName": "VIP Backstage",
+                            "groupDescription": "Backstage soundcheck perks",
+                            "groupMemberCount": 14
+                        }]""",
+                    )
+                else -> MockResponse().setResponseCode(404)
+            }
+        }
+
+        val activity = Robolectric.buildActivity(FanDashboardActivity::class.java).setup().get()
+        val notifList = activity.findViewById<ListView>(R.id.notificationListView)
+        awaitUntil { notifList.adapter.count == 2 }
+
+        val groupAlertRow = notifList.adapter.getView(0, null, notifList)
+        val tvGroupSource = groupAlertRow.findViewById<TextView>(R.id.tvAlertSource)
+        assertEquals(View.VISIBLE, tvGroupSource.visibility)
+        assertEquals("DJ Nova • VIP Backstage (VIP-BACKSTAGE)", tvGroupSource.text.toString())
+
+        val globalAlertRow = notifList.adapter.getView(1, null, notifList)
+        val tvGlobalSource = globalAlertRow.findViewById<TextView>(R.id.tvAlertSource)
+        assertEquals(View.VISIBLE, tvGlobalSource.visibility)
+        assertEquals("DJ Nova • Global Broadcast", tvGlobalSource.text.toString())
+
+        // Switch to My Artists -> check group badge + membership dialog on tap
+        activity.findViewById<BottomNavigationView>(R.id.bottomNavigation).selectedItemId = R.id.nav_subscriptions
+        awaitUntil {
+            val list = activity.findViewById<ListView?>(R.id.subscriptionListView)
+            list != null && list.adapter.count == 1
+        }
+        val subList = activity.findViewById<ListView>(R.id.subscriptionListView)
+        val subRow = subList.adapter.getView(0, null, subList)
+        assertEquals("Group: VIP Backstage (VIP-BACKSTAGE)", subRow.findViewById<TextView>(R.id.tvGroupBadge).text.toString())
+
+        subList.performItemClick(subRow, 0, 0L)
+        shadowOf(Looper.getMainLooper()).idle()
+        val detailDialog = ShadowAlertDialog.getLatestDialog() as AlertDialog
+        assertTrue(detailDialog.isShowing)
+    }
+
     private fun findEditText(view: View): EditText? {
         if (view is EditText) return view
         if (view is android.view.ViewGroup) {

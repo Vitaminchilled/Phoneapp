@@ -9,5 +9,8 @@ data class Notification(
     val linkLabel: String?,
     val createdAt: String,
     var readStatus: Boolean = false,
-    var delivered: Boolean = false
+    var delivered: Boolean = false,
+    val artistName: String? = null,
+    val groupName: String? = null,
+    val inviteCode: String? = null,
 )

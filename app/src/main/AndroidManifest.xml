@@ -37,6 +37,7 @@
         <activity android:name=".ui.login.RegisterActivity" android:exported="false" />
         <activity android:name=".ui.fan.FanDashboardActivity" android:exported="false" />
         <activity android:name=".ui.artist.ArtistDashboardActivity" android:exported="false" />
+        <activity android:name=".ui.artist.InviteGroupDetailActivity" android:exported="false" />
         <activity android:name=".ui.admin.AdminDashboardActivity" android:exported="false" />
 
         <service

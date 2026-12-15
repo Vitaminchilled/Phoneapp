@@ -1,107 +1,234 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:fillViewport="true">
 
-    <!-- Deep Blue Fleet Telemetry Hero Card -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_hero_banner_blue"
-        android:elevation="3dp"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:padding="16dp">
 
+        <!-- Fleet Telemetry Hero Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:contentDescription="@string/cd_esp32_illustration"
-                android:src="@drawable/img_esp32_hero" />
+            android:background="@drawable/bg_hero_banner"
+            android:elevation="3dp"
+            android:orientation="vertical"
+            android:padding="14dp">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:contentDescription="@string/cd_esp32_illustration"
+                    android:src="@drawable/img_esp32_hero" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Admin Analytics &amp; BLE Fleet"
+                        android:textColor="@color/text_on_brand"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Global &amp; approved-artist stats plus live ESP32 health"
+                        android:textColor="@color/text_on_brand_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnRefreshTelemetry"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="Refresh"
+                    android:textAllCaps="false"
+                    android:textColor="@color/brand_primary_dark"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/card_bg"
+                    app:cornerRadius="10dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvTelemetrySummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card_rounded"
+                android:lineSpacingExtra="3dp"
+                android:padding="12dp"
+                android:text="Loading telemetry..."
+                android:textColor="@color/text_primary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:visibility="gone" />
+
+        <!-- Platform & Approved Artist Analytics Container -->
+        <LinearLayout
+            android:id="@+id/adminAnalyticsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Artist Scope Selector + KPI Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_rounded"
+                android:orientation="vertical"
+                android:padding="14dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="BLE Fleet Telemetry"
-                    android:textColor="@color/text_on_brand"
-                    android:textSize="18sp"
+                    android:text="Platform &amp; Approved Artist Scope"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_input_rounded"
+                    android:paddingStart="6dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="6dp"
+                    android:paddingBottom="2dp">
+
+                    <Spinner
+                        android:id="@+id/spinnerAdminArtistFilter"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvAdminAnalyticsSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="4dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13.5sp" />
+            </LinearLayout>
+
+            <!-- Monthly Activity Chart Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card_rounded"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/tvAdminMonthlyTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Global Month-by-Month Activity"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvAdminMonthlySubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Real-time ESP32 health &amp; connection events"
-                    android:textColor="@color/text_on_brand_muted"
+                    android:layout_marginTop="2dp"
+                    android:text="Combined broadcasts &amp; opens across approved artists"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
+
+                <com.example.phoneapp.ui.charts.BlinkMonthlyBarChartView
+                    android:id="@+id/adminMonthlyChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="196dp"
+                    android:layout_marginTop="10dp" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btnRefreshTelemetry"
-                style="@style/Widget.Material3.Button"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:text="Refresh"
-                android:textAllCaps="false"
-                android:textColor="@color/brand_primary_deep"
-                android:textStyle="bold"
-                app:backgroundTint="@color/brand_accent"
-                app:cornerRadius="10dp" />
+            <!-- Breakdown Chart Card (Approved Artists in Global mode, or Artist's Groups in Artist mode) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card_rounded"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/tvAdminBreakdownTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Approved Artists Comparison"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAdminBreakdownSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Tap any approved artist to drill into their metrics &amp; groups"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <com.example.phoneapp.ui.charts.BlinkGroupBreakdownChartView
+                    android:id="@+id/adminBreakdownChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
         </LinearLayout>
 
         <TextView
-            android:id="@+id/tvTelemetrySummary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="Recent BLE Connection Events"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <ListView
+            android:id="@+id/telemetryEventsListView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
             android:background="@drawable/bg_card_rounded"
-            android:lineSpacingExtra="3dp"
-            android:padding="12dp"
-            android:text="Loading telemetry..."
-            android:textColor="@color/text_primary"
-            android:textSize="14sp" />
+            android:divider="@color/card_stroke"
+            android:dividerHeight="1dp"
+            android:padding="4dp"
+            tools:ignore="NestedScrolling" />
+
     </LinearLayout>
-
-    <ProgressBar
-        android:id="@+id/progressBar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="10dp"
-        android:visibility="gone" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="8dp"
-        android:text="Recent BLE Connection Events"
-        android:textColor="@color/text_on_brand"
-        android:textSize="16sp"
-        android:textStyle="bold" />
-
-    <ListView
-        android:id="@+id/telemetryEventsListView"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:background="@drawable/bg_card_rounded"
-        android:divider="@color/card_stroke"
-        android:dividerHeight="1dp"
-        android:padding="4dp" />
-
-</LinearLayout>
+</ScrollView>

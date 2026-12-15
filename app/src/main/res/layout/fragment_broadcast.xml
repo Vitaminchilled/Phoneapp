@@ -11,11 +11,11 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Deep Blue Broadcast Hero Banner -->
+        <!-- Broadcast Hero Banner -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_hero_banner_blue"
+            android:background="@drawable/bg_hero_banner"
             android:elevation="3dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -46,7 +46,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Send live messages &amp; trigger fan ESP32 Blink LEDs instantly"
+                    android:text="Send globally or to a specific invite group &amp; trigger ESP32 LEDs"
                     android:textColor="@color/text_on_brand_muted"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -106,6 +106,40 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:text="Target Audience"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input_rounded"
+                android:paddingStart="6dp"
+                android:paddingTop="2dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="2dp">
+
+                <Spinner
+                    android:id="@+id/spinnerTargetGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvTargetAudienceHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Delivering globally to all subscribers"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
                 android:text="ESP32 LED Mode"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"

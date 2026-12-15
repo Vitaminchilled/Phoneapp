@@ -6,12 +6,12 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <!-- Deep Blue Invite Codes Hero Banner -->
+    <!-- Invite Groups Hero Banner -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="14dp"
-        android:background="@drawable/bg_hero_banner_blue"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_hero_banner"
         android:elevation="3dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -33,7 +33,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Invite Codes"
+                android:text="Invite Code Groups"
                 android:textColor="@color/text_on_brand"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -42,7 +42,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Create fan codes — tap any code below to copy"
+                android:text="Create fan groups — tap any group to inspect members &amp; stats"
                 android:textColor="@color/text_on_brand_muted"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -53,29 +53,55 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_card_rounded"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:padding="14dp">
 
         <EditText
-            android:id="@+id/etMaxUses"
+            android:id="@+id/etGroupName"
             style="@style/BlinkInputEditText"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:hint="Max uses (default 50)"
+            android:hint="Group name (e.g. VIP Backstage)"
             android:importantForAutofill="no"
-            android:inputType="number" />
+            android:inputType="textCapWords" />
 
-        <Button
-            android:id="@+id/btnGenerateInvite"
-            android:layout_width="wrap_content"
-            android:layout_height="50dp"
-            android:layout_marginStart="10dp"
-            android:text="Generate Code"
-            android:textAllCaps="false"
-            android:textStyle="bold"
-            app:cornerRadius="12dp" />
+        <EditText
+            android:id="@+id/etGroupDescription"
+            style="@style/BlinkInputEditText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Short description (optional)"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etMaxUses"
+                style="@style/BlinkInputEditText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Max uses (default 50)"
+                android:importantForAutofill="no"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/btnGenerateInvite"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:layout_marginStart="10dp"
+                android:text="Create Group"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                app:cornerRadius="12dp" />
+        </LinearLayout>
     </LinearLayout>
 
     <ProgressBar
@@ -83,18 +109,18 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="10dp"
         android:visibility="gone" />
 
     <TextView
         android:id="@+id/tvEmpty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
+        android:layout_marginTop="12dp"
         android:background="@drawable/bg_card_rounded"
         android:gravity="center"
         android:padding="28dp"
-        android:text="No invite codes yet — generate one to invite fans"
+        android:text="No invite groups yet — create one to organize &amp; invite fans"
         android:textColor="@color/text_secondary"
         android:visibility="gone" />
 
@@ -102,7 +128,7 @@
         android:id="@+id/inviteCodesListView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="14dp"
+        android:layout_marginTop="12dp"
         android:layout_weight="1"
         android:background="@drawable/bg_card_rounded"
         android:divider="@color/card_stroke"

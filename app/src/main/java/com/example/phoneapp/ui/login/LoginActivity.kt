@@ -13,6 +13,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.phoneapp.R
@@ -41,20 +42,29 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = false
+
         val mainLayout = findViewById<View>(R.id.mainLoginLayout)
+        val contentContainer = findViewById<View>(R.id.loginContentContainer)
         if (mainLayout != null) {
             val initialLeft = mainLayout.paddingLeft
-            val initialTop = mainLayout.paddingTop
             val initialRight = mainLayout.paddingRight
             val initialBottom = mainLayout.paddingBottom
+            val initialContentTop = contentContainer?.paddingTop ?: mainLayout.paddingTop
 
             ViewCompat.setOnApplyWindowInsetsListener(mainLayout) { v, insets ->
                 val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
                 v.setPadding(
                     initialLeft + systemBars.left,
-                    initialTop + systemBars.top,
+                    v.paddingTop,
                     initialRight + systemBars.right,
                     initialBottom + systemBars.bottom,
+                )
+                contentContainer?.setPadding(
+                    contentContainer.paddingLeft,
+                    initialContentTop + systemBars.top,
+                    contentContainer.paddingRight,
+                    contentContainer.paddingBottom,
                 )
                 insets
             }

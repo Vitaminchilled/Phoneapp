@@ -49,7 +49,7 @@ object UiAnimations {
             startAmbientWaveDrift(wave)
         }
 
-        // Pulse hero illustrations inside blue hero banners
+        // Pulse hero illustrations inside hero banners
         pulseHeroIllustrations(root)
     }
 
